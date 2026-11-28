@@ -11,7 +11,7 @@
 \newcounter{bean}
 \newcounter{soy}
 \hoffset=-25mm \voffset=-25mm
-\setlength{\textwidth}{16cm}
+\setlength{\textwidth}{17cm}
 \setlength{\textheight}{24cm}
 \newcommand{\tteq}{\texttt{=}}
 \newcommand{\ttast}{\texttt{*}}
@@ -35,31 +35,84 @@
 \end{trivlist}
 
 \begin{list}{{\bf\large [\arabic{coffee}]}}{\usecounter{coffee}}
-    \item 文脈自由文法$G=(\{S,A,B,C\},\{a,b,c\},P,S)$について答えよ．ここで，生成規則集合$P$は以下のものとする．($n:$は規則につけられた番号とする．)
+    \item \begin{list}{(\arabic{bean})}{\usecounter{bean}}
+    \item 「末尾再帰」について説明し，末尾再帰の場合には再帰呼び出しを再帰呼び出しのない等価なプログラムに変換できることを簡潔に説明せよ．
+    \item  ３番地コードプログラムを目的コードに変換する際に，レジスタ割当が無向グラフの彩色問題に帰着できる理由を簡単に説明せよ．
+    \end{list}
+    \item 文脈自由文法$G=(\{S,A,B,C\},\{a,b,c\},P,S')$について答えよ．ここで，生成規則集合$P$は以下のものとする．($n:$は規則につけられた番号とする．)
           \[P=\left\{\begin{array}{llll}
-                  1: & S\rightarrow AB  & 4: & A\rightarrow \varepsilon \\
-                  2: & S\rightarrow bAC & 5: & B\rightarrow a           \\
-                  3: & A\rightarrow cA  & 6: & C\rightarrow b           \\
+            0: & S'\rightarrow S\;\# & & \\
+                  1: & S\rightarrow A\;B  & 4: & A\rightarrow \varepsilon \\
+                  2: & S\rightarrow b\;A\;C & 5: & B\rightarrow a           \\
+                  3: & A\rightarrow c\;A  & 6: & C\rightarrow b           \\
               \end{array}\right\}\]
-          \begin{list}{(\arabic{coffee})}{\usecounter{bean}}
+          \begin{list}{(\arabic{bean})}{\usecounter{bean}}
               \item $\mathsf{First}_1(A)$ および $\mathsf{Follow}_1(A)$ を求めよ．
               \item $G$の下向き構文解析表を作成せよ．
               \item $G$はLL(1)解析可能かどうか，理由をつけて答えよ．
               \item 図1に示す$G$のLR(0)オートマトンの状態として適当なLR(0)項をうめよ．\\
                     \begin{center}
                         \begin{tikzpicture}
-                            \node[draw,label={180:{$I_0$}}] (I0) at (0,0) {\hbox to 3em{\hfill (a)\hfill}};
-                            \node[draw,label={180:{$I_1$}}] (I1) at (-3,-1.5) {\hbox to 3em{\hfill (b)\hfill}};
-                            \node[draw,label={135:{$I_2$}}] (I2) at (0,-1.5) {\hbox to 3em{\hfill (c)\hfill}};
-                            \node[draw,label={180:{$I_3$}}] (I3) at (3,-1.5) {\hbox to 3em{\hfill (d)\hfill}};
-                            \path[->] (I0) edge [above] node {$A$} (I1);
-                            \path[->] (I0) edge [left] node {$b$} (I2);
-                            \path[->] (I0) edge [above] node {$c$} (I3);
-                            \path[->] (I3) [loop right] edge [right] node {$c$} (I3);
+                            \node[draw,label={180:{$I_0$}}] (I0) at (0,0.5) {
+                                $\begin{array}{lll}\relax
+                                    [S'\rightarrow\bullet S\#] & 
+                                    [S\rightarrow\bullet A\;B] & 
+                                    [S\rightarrow\bullet b\;A\;C]\\\relax
+                                    [A\rightarrow\bullet c\; A] & 
+                                    [A\rightarrow\bullet] &
+                                \end{array}$
+                            };
+                            \node[draw,label={180:{$I_1$}}] (I1) at (-4,-1.5) {\hbox to 3em{\hfill (a)\hfill}};
+                            \node[draw,label={180:{$I_2$}}] (I2) at (-2,-1.5) {\hbox to 3em{\hfill (b)\hfill}};
+                            \node[draw,label={180:{$I_3$}}]
+                            (I3) at (0,-2.5) {\hbox to 3em{\hfill (c)\hfill}};
+                            \node[draw,label={180:{$I_4$}}]  (I4) at (2,-1.5) {\hbox to 3em{\hfill (d)\hfill}};
+                            \node[draw,label={180:{$I_5$}}] 
+                            (I5) at (-4,-3) {\hbox to 3em{\hfill (e)\hfill}};
+                            \node[draw,label={180:{$I_6$}}] 
+                            (I6) at (-2,-3) {\hbox to 3em{\hfill (f)\hfill}};
+                            \node[draw,label={180:{$I_7$}}] 
+                            (I7) at (3,-3) {\hbox to 3em{\hfill (g)\hfill}};
+                            \node[draw,label={180:{$I_8$}}] 
+                            (I8) at (0,-4) {\hbox to 3em{\hfill (h)\hfill}};
+                            \node[draw,label={180:{$I_9$}}] 
+                            (I9) at (2,-4.5) {\hbox to 3em{\hfill (i)\hfill}};
+                            \node[draw,label={180:{$I_{10}$}}] 
+                            (I10) at (4,-4.5) {\hbox to 3em{\hfill (j)\hfill}};
+                            \path[->] (I0) edge [above] node {$S$} (I1);
+                            \path[->] (I0) edge [left] node {$A$} (I2);
+                            \path[->] (I0) edge [right] node {$c$} (I3);
+                            \path[->] (I3) [out=300,in=0,looseness=3.0] edge [below] node {$c$} (I3); 
+                            \path[->] (I0) edge [above] node {$b$} (I4);
+                            \path[->] (I2) edge [above] node {$B$} (I5);
+                            \path[->] (I2) edge [right] node {$a$} (I6);
+                            \path[->] (I3) edge [left] node {$A$} (I8);
+                            \path[->] (I4) edge [left] node {$c$} (I3);
+                            \path[->] (I4) edge [left] node {$A$} (I7);
+                            \path[->] (I7) edge [left] node {$C$} (I9);
+                            \path[->] (I7) edge [left] node {$b$} (I10);
                         \end{tikzpicture}
                     \end{center}
               \item SLR(1)構文解析表を作成せよ．
               \item $G$はSLR(1)解析可能かどうか，理由をつけて答えよ．
           \end{list}
+          \item 以下のフローグラフで表される３番地コードプログラムを考える．
+          \begin{center}
+          \includegraphics[scale=0.75]{flowgraph-crop.pdf}
+          \end{center}
+\end{list}
+\begin{list}{(\arabic{bean})}{\usecounter{bean}}
+    \item 支配木を示せ．($B_i$を頂点として示せ．各$B_i$に含まれる３番地コードは書かなくてもよい．)
+    \item 各頂点に対する支配辺境$DF(B_i)$は以下のようになる．\\
+    \begin{center}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}\hline
+    & $B_1$ & $B_2$ & $B_3$ & $B_4$ & $B_5$ & $B_6$ & $B_7$ & $B_8$\\\hline
+        $DF$ & $\varnothing$ & $\{B_2\}$ & $\{B_2,B_8\}$ & $\{B_4,B_7\}$ & $\{B_7\}$ & $\{B_7,B_8\}$ & $\{B_2\}$ & $\varnothing$ \\\hline
+\end{tabular}
+    \end{center}
+    各変数(\texttt{i,j,x,y})の合流条件$J^+$を満たす基本ブロック集合を$DF$から計算せよ．
+    \item $\varphi$関数を挿入したSSA形式の命令を各頂点に持つフローグラフを示せ．
+    \item 変数$j$に対して，コピー伝播が可能な箇所を示せ．その結果として，命令が削除できる部分があることを示せ．
+    \item $\varphi$関数を消去したフローグラフを示せ．
 \end{list}
 \end{document}

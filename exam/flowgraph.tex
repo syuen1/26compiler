@@ -1,0 +1,58 @@
+\documentclass[dvipdfmx]{jarticle}
+\pagestyle{empty}
+\usepackage{tikz}
+\usetikzlibrary{shapes,calc,arrows.meta}
+\begin{document}
+\begin{center}
+\begin{tikzpicture}
+\node[draw,label={150:$B_1$}] (B1) at (0,0) {$\begin{array}{ll}
+    & \texttt{x = 0}\\
+    & \texttt{y = 1}\\
+    & \texttt{i = 0}\\
+\end{array}$};
+\node[draw,label={180:$B_2$}] (B2) at (0,-2) {$\begin{array}{ll}
+    & $\texttt{if-not i<10 goto L1}$;
+\end{array}$};
+\node[draw,label={170:$B_3$}] (B3) at (-2,-3.75) {
+    $\begin{array}{ll}
+        & \texttt{j = i}\\
+        & \texttt{if x > 50 goto L2}
+    \end{array}$};
+\node[draw,label={30:$B_4$}] (B4) at (-4,-6) {
+    $\begin{array}{ll}
+    \texttt{L3:} &   \texttt{y = y * 2}\\
+        & \texttt{j = j + 1}\\
+        & \texttt{if j < 5 goto L3}
+    \end{array}$
+};
+\node[draw,label={180:$B_5$}] (B5) at (-4,-8.5) {
+    $\begin{array}{ll}
+     &   \texttt{x = x + y}
+    \end{array}$
+};
+\node[draw,label={165:$B_6$}] (B6) at (2,-7) {
+    $\begin{array}{ll}
+    \texttt{L2:} &   \texttt{x = x - 10}\\
+        & \texttt{if y > 100 goto L1}\\
+    \end{array}$
+};
+\node[draw,label={180:$B_7$}] (B7) at (0,-10) {
+    $\begin{array}{ll}
+    &   \texttt{i = i + 1}
+    \end{array}$
+};
+\node[draw,label={175:$B_8$}] (B8) at (3,-3.75) {
+    $\begin{array}{ll}
+    \texttt{L1:} &   \texttt{ans = x + y}\\
+        & \texttt{return ans}\\
+    \end{array}$
+};
+\path[-{Stealth[scale=1.5]}] (B1) edge (B2) (B2) edge (B3) (B2) edge (B8);
+\path[-{Stealth[scale=1.5]}] (B3) edge (B4) (B3) edge (B6);
+\path[-{Stealth[scale=1.5]}] (B4) edge (B5) (B5) edge (B7) (B6) edge (B7);
+\path[-{Stealth[scale=1.5]}] (B4) [out=225,in=135,looseness=4.5] edge (B4);
+\path[-{Stealth[scale=1.5]}] (B7) [out=330,in=30,looseness=2.5] edge (B2);
+\path[-{Stealth[scale=1.5]}] (B6) [out=320,in=45,looseness=2.2] edge (B8);
+\end{tikzpicture}
+\end{center}
+\end{document}
