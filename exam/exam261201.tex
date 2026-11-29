@@ -39,7 +39,7 @@
     \item 「末尾再帰」について説明し，末尾再帰の場合には再帰呼び出しを再帰呼び出しのない等価なプログラムに変換できることを簡潔に説明せよ．
     \item  ３番地コードプログラムを目的コードに変換する際に，レジスタ割当が無向グラフの彩色問題に帰着できる理由を簡単に説明せよ．
     \end{list}
-    \item 文脈自由文法$G=(\{S,A,B,C\},\{a,b,c\},P,S')$について答えよ．ここで，生成規則集合$P$は以下のものとする．($n:$は規則につけられた番号とする．)
+    \item 文脈自由文法$G=(\{S,A,B,C,S'\},\{a,b,c\},P,S')$について答えよ．ここで，生成規則集合$P$は以下のものとする．($n:$は規則につけられた番号とする．)
           \[P=\left\{\begin{array}{llll}
             0: & S'\rightarrow S\;\# & & \\
                   1: & S\rightarrow A\;B  & 4: & A\rightarrow \varepsilon \\
@@ -50,7 +50,7 @@
               \item $\mathsf{First}_1(A)$ および $\mathsf{Follow}_1(A)$ を求めよ．
               \item $G$の下向き構文解析表を作成せよ．
               \item $G$はLL(1)解析可能かどうか，理由をつけて答えよ．
-              \item 図1に示す$G$のLR(0)オートマトンの状態として適当なLR(0)項をうめよ．\\
+              \item 以下に示す$G$のLR(0)オートマトンの状態として適当なLR(0)項をうめよ．\\
                     \begin{center}
                         \begin{tikzpicture}
                             \node[draw,label={180:{$I_0$}}] (I0) at (0,0.5) {
@@ -100,7 +100,7 @@
           \begin{center}
           \includegraphics[scale=0.75]{flowgraph-crop.pdf}
           \end{center}
-\end{list}
+
 \begin{list}{(\arabic{bean})}{\usecounter{bean}}
     \item 支配木を示せ．($B_i$を頂点として示せ．各$B_i$に含まれる３番地コードは書かなくてもよい．)
     \item 各頂点に対する支配辺境$DF(B_i)$は以下のようになる．\\
@@ -112,7 +112,8 @@
     \end{center}
     各変数(\texttt{i,j,x,y})の合流条件$J^+$を満たす基本ブロック集合を$DF$から計算せよ．
     \item $\varphi$関数を挿入したSSA形式の命令を各頂点に持つフローグラフを示せ．
-    \item 変数$j$に対して，コピー伝播が可能な箇所を示せ．その結果として，命令が削除できる部分があることを示せ．
+    \item 変数$\texttt{j}$に対して，コピー伝播が可能な箇所を示せ．その結果として，命令が削除できる部分があることを示せ．
     \item $\varphi$関数を消去したフローグラフを示せ．
+\end{list}
 \end{list}
 \end{document}
