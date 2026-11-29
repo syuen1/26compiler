@@ -15,7 +15,7 @@
 \begin{list}{[\arabic{coffee}]}{\usecounter{coffee}}
     \item 再帰呼び出しを\verb|goto|に置き換える．
 \VerbatimInput{bubble-sort-nrec-goto.txt}
-\verb|for|文に置き換える．
+\verb|while|文に置き換える．
 \VerbatimInput{bubble-sort-nrec.txt}
 コメント：\verb|sort(0,1000)|の呼び出しで普通のバブルソートプログラムになる．
 \newpage
@@ -26,26 +26,16 @@
 \begin{minipage}{.5\linewidth}
         \begin{list}{}{}
 \item[(1)]
-\verb|a=1|
-\verb|b=2|
-\verb|i=0|
-\verb|c=0|
-\verb|d=0|
-\verb|e=0|
+\verb|a=1|\quad\verb|b=2|\quad\verb|i=0|\\
+\verb|c=0|\quad\verb|d=0|\quad\verb|e=0|
 \item[(2)]
-\verb|c=a+b|
-\verb|d=c-a|
-\verb|e=0|
+\verb|L1: c=a+b|\quad\verb|d=c-a|\quad\verb|e=0|
 \item[(3)]
-\verb|d=b+d|
-\verb|if e>=10 goto L3|
+\verb|L2: d=b+d|\quad\verb|if e>=10 goto L3|
 \item[(4)]
-\verb|d=a+c|
-\verb|e=e+1|
-\verb|goto L2|
+\verb|d=a+c|\quad\verb|e=e+1|\quad\verb|goto L2|
 \item[(5)]
-\verb|i=i+1|
-\verb|if i<10 goto L1|
+\verb|L3: i=i+1|\quad\verb|if i<10 goto L1|
 \item[(6)]
 \verb|a=d*b| 
 \end{list}
@@ -70,7 +60,7 @@ $DF$ & $\varnothing$ & $\{v_2\}$ & $\{v_2,v_3\}$ & $\{v_3\}$ & $\{v_2\}$ & $\var
 \end{tabular}
 \end{center}
 $DF^+(S^a_0)=\varnothing$, $DF^+(S^b_0)=\varnothing$,
-$DF^+(S^c_0)=\{v_2\}$, $DF^+(S^d)=\{B_2,B_3\}$
+$DF^+(S^c_0)=\{v_2\}$, $DF^+(S^d_0)=\{v_2,v_3\}$
 
 このほかに$DF^+(S^i_0)=\{v_2\}$, $DF^+(S^e_0)=\{v_2,v_3\}$
 \item[(4)]\ \\
@@ -79,18 +69,18 @@ $DF^+(S^c_0)=\{v_2\}$, $DF^+(S^d)=\{B_2,B_3\}$
      \node [draw,label={above left:$v_1$}] (V1) at (0,0)
     {$\begin{array}{l}a_1=1\\b_1=2\\i_1=0\\c_1=0\\d_1=0\\e_1=0\end{array}$};
     \node [draw,rectangle,label=above left:$v_2$] (V2) at ($(V1)+(0,-4.5)$) {$\begin{array}{ll}
-        L1 & i_2=\varphi(i_1,i_3)\\ & c_2=\varphi(c_1,c_3)\\ & d_2=\varphi(d_1,d_5)\\ & e_2=\varphi(e_1,e_4)\\ & c_3=a_1+b_1\\ & d_3=c_3-a_1\\ & e_3=0\end{array}$
+        \texttt{L1:} & i_2=\phi(i_1,i_3)\\ & c_2=\phi(c_1,c_3)\\ & d_2=\phi(d_1,d_5)\\ & e_2=\phi(e_1,e_4)\\ & c_3=a_1+b_1\\ & d_3=c_3-a_1\\ & e_3=0\end{array}$
     };
     \node [draw,rectangle,label=above right:$v_3$] (V3) at ($(V2)+(0,-4)$) {$\begin{array}{ll}
-        L2 & d_4=\varphi(d_3,d_6)\\ & e_4=\varphi(e_3,e_5)\\ & d_5=b_1+d_4\\ & e_4>=10 goto L3\end{array}$
+        \texttt{L2:} & d_4=\phi(d_3,d_6)\\ & e_4=\phi(e_3,e_5)\\ & d_5=b_1+d_4\\ & \texttt{if}\ e_4\texttt{>=10 goto L3}\end{array}$
     };
-    \node [draw,rectangle,label=above left:$v_4$] (V4) at ($(V3)+(-1,-2.5)$) {$\begin{array}{ll}
-        d_6=a_1+c_3\\e_5=e_4+1\end{array}$
+    \node [draw,rectangle,label=above left:$v_4$] (V4) at ($(V3)+(-1,-2.5)$) {$\begin{array}{l}
+        d_6=a_1+c_3\\e_5=e_4+1\\\texttt{goto L2}\end{array}$
     };
     \node [draw,rectangle,label=above right:$v_5$] (V5) at ($(V3)+(3,-2.5)$) {$\begin{array}{ll}
-        L3 & i_3=i_2+1\\ & if i_3<10 goto L1\end{array}$
+        \texttt{L3:} & i_3=i_2+1\\ & \texttt{if}\ i_3\texttt{<10 goto L1}\end{array}$
     };
-    \node [draw,rectangle,label=above left:$v_6$] (V6) at ($(V5)+(-1,-1.5)$) {$\begin{array}{ll}
+    \node [draw,rectangle,label=above left:$v_6$] (V6) at ($(V5)+(-1,-1.5)$) {$\begin{array}{l}
         a_2=d_5*b_1\end{array}$
     };
     \path[->] (V1) edge (V2)

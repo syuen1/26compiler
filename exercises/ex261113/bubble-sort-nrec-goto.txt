@@ -4,6 +4,6 @@ void sort(int i,int n) {
 L:  if(i<n) {
       for(j=i+1;j<n;j++)
         if(a[i]>a[j]) {int t=a[i]; a[i]=a[j]; a[j]=t;}
-      i=i+1; goto L:
+      i=i+1; goto L;
     }
 }
