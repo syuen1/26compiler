@@ -1,0 +1,50 @@
+\documentclass[dvipdfmx]{jarticle}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes}
+\newcounter{coffee}
+\newcounter{bean}
+\begin{document}
+\begin{center}
+{\large\bf コンパイラ演習課題(7)解答例}
+\end{center}
+\begin{list}{[\arabic{coffee}]}{\usecounter{coffee}}
+    \item 再帰呼び出しを\verb|goto|に置き換える．
+\VerbatimInput{bubble-sort-nrec-goto.txt}
+\verb|for|文に置き換える．
+\VerbatimInput{bubble-sort-nrec.txt}
+コメント：\verb|sort(0,1000)|の呼び出しで普通のバブルソートプログラムになる．
+\item \begin{list}{(\arabic{bean})}{\usecounter{bean}}
+\item \begin{list}{}{}
+\item[(1)]
+\verb|a=1|
+\verb|b=2|
+\verb|i=0|
+\verb|c=0|
+\verb|d=0|
+\verb|e=0|
+\item[(2)]
+\verb|c=a+b|
+\verb|d=c-a|
+\verb|e=0|
+\item[(3)]
+\verb|d=b+d|
+\verb|if e>=10 goto L3|
+\item[(4)]
+\verb|d=a+c|
+\verb|e=e+1|
+\verb|goto L2|
+\item[(5)]
+\verb|i=i+1|
+\verb|if i<10 goto L1|
+\item[(6)]
+\verb|a=d*b| 
+\end{list}
+\item \ \\
+\begin{tikzpicture}
+
+\end{tikzpicture}
+\end{list}
+\end{list}
+\end{document}
