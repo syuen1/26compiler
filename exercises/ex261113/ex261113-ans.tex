@@ -1,6 +1,9 @@
 \documentclass[dvipdfmx]{jarticle}
 \usepackage{fancyvrb}
 \usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{tikz}
 \usetikzlibrary{calc,shapes}
 \newcounter{coffee}
@@ -15,8 +18,13 @@
 \verb|for|文に置き換える．
 \VerbatimInput{bubble-sort-nrec.txt}
 コメント：\verb|sort(0,1000)|の呼び出しで普通のバブルソートプログラムになる．
-\item \begin{list}{(\arabic{bean})}{\usecounter{bean}}
-\item \begin{list}{}{}
+\newpage
+\item
+ \begin{list}{}{}
+\item[(1)]\ \\
+\begin{tabularx}{\linewidth}{m{.5\linewidth}m{.5\linewidth}}
+\begin{minipage}{.5\linewidth}
+        \begin{list}{}{}
 \item[(1)]
 \verb|a=1|
 \verb|b=2|
@@ -41,10 +49,59 @@
 \item[(6)]
 \verb|a=d*b| 
 \end{list}
-\item \ \\
+\end{minipage}
+&
+(2)\newline
 \begin{tikzpicture}
-
+\node[draw,circle,inner sep=0pt] (v1) at (0,0) {$v_1$};
+\node[draw,circle,inner sep=0pt] (v2) at (0,-1) {$v_2$};
+\node[draw,circle,inner sep=0pt] (v3) at (0,-2) {$v_3$};
+\node[draw,circle,inner sep=0pt] (v4) at (-1,-3) {$v_4$};
+\node[draw,circle,inner sep=0pt] (v5) at (1,-3) {$v_5$};
+\node[draw,circle,inner sep=0pt] (v6) at (1,-4) {$v_6$};
+\path[->] (v1) edge (v2) (v2) edge (v3) (v3) edge (v4)
+(v3) edge (v5) (v5) edge (v6);
 \end{tikzpicture}
+\end{tabularx}
+\item[(3)] \ \\\begin{center}
+\begin{tabular}{|c|cccccc|}\hline
+    & $v_1$ & $v_2$ & $v_3$ & $v_4$ & $v_5$ & $v_6$\\\hline
+$DF$ & $\varnothing$ & $\{v_2\}$ & $\{v_2,v_3\}$ & $\{v_3\}$ & $\{v_2\}$ & $\varnothing$\\\hline
+\end{tabular}
+\end{center}
+$DF^+(S^a_0)=\varnothing$, $DF^+(S^b_0)=\varnothing$,
+$DF^+(S^c_0)=\{v_2\}$, $DF^+(S^d)=\{B_2,B_3\}$
+
+このほかに$DF^+(S^i_0)=\{v_2\}$, $DF^+(S^e_0)=\{v_2,v_3\}$
+\item[(4)]\ \\
+\scalebox{0.8}{
+\begin{tikzpicture}
+     \node [draw,label={above left:$v_1$}] (V1) at (0,0)
+    {$\begin{array}{l}a_1=1\\b_1=2\\i_1=0\\c_1=0\\d_1=0\\e_1=0\end{array}$};
+    \node [draw,rectangle,label=above left:$v_2$] (V2) at ($(V1)+(0,-4.5)$) {$\begin{array}{ll}
+        L1 & i_2=\varphi(i_1,i_3)\\ & c_2=\varphi(c_1,c_3)\\ & d_2=\varphi(d_1,d_5)\\ & e_2=\varphi(e_1,e_4)\\ & c_3=a_1+b_1\\ & d_3=c_3-a_1\\ & e_3=0\end{array}$
+    };
+    \node [draw,rectangle,label=above right:$v_3$] (V3) at ($(V2)+(0,-4)$) {$\begin{array}{ll}
+        L2 & d_4=\varphi(d_3,d_6)\\ & e_4=\varphi(e_3,e_5)\\ & d_5=b_1+d_4\\ & e_4>=10 goto L3\end{array}$
+    };
+    \node [draw,rectangle,label=above left:$v_4$] (V4) at ($(V3)+(-1,-2.5)$) {$\begin{array}{ll}
+        d_6=a_1+c_3\\e_5=e_4+1\end{array}$
+    };
+    \node [draw,rectangle,label=above right:$v_5$] (V5) at ($(V3)+(3,-2.5)$) {$\begin{array}{ll}
+        L3 & i_3=i_2+1\\ & if i_3<10 goto L1\end{array}$
+    };
+    \node [draw,rectangle,label=above left:$v_6$] (V6) at ($(V5)+(-1,-1.5)$) {$\begin{array}{ll}
+        a_2=d_5*b_1\end{array}$
+    };
+    \path[->] (V1) edge (V2)
+                          (V2) edge (V3)
+                          (V3) edge (V4)
+                          (V3) edge (V5)
+                          (V5) edge (V6);
+    \draw[->] (V5) to [out=315,in=60,looseness=1.8] (V2);
+    \draw[->] (V4) to [out=210,in=120,looseness=1.8] (V3);
+\end{tikzpicture}}
+ 
 \end{list}
 \end{list}
 \end{document}
