@@ -47,7 +47,7 @@
                   3: & A\rightarrow c\;A  & 6: & C\rightarrow b           \\
               \end{array}\right\}\]
           \begin{list}{(\arabic{bean})}{\usecounter{bean}}
-              \item $\mathsf{First}_1(A)$ および $\mathsf{Follow}_1(A)$ を求めよ．
+              \item $\mathsf{First}_1(S)$, $\mathsf{First}_1(A)$ および $\mathsf{Follow}_1(A)$ を求めよ．
               \item $G$の下向き構文解析表を作成せよ．
               \item $G$はLL(1)解析可能かどうか，理由をつけて答えよ．
               \item 以下に示す$G$のLR(0)オートマトンの状態として適当なLR(0)項をうめよ．\\
@@ -111,9 +111,9 @@
         $DF$ & $\varnothing$ & $\{B_2\}$ & $\{B_2,B_8\}$ & $\{B_4,B_7\}$ & $\{B_7\}$ & $\{B_7,B_8\}$ & $\{B_2\}$ & $\varnothing$ \\\hline
 \end{tabular}
     \end{center}
-    各変数(\texttt{i,j,x,y})の合流条件$J^+$を満たす基本ブロック集合を$DF$から計算せよ．
+    各変数(\texttt{i,j,x,y,a})の合流条件$J^+$を満たす基本ブロック集合を$DF$から計算せよ．
     \item $\varphi$関数を挿入したSSA形式の命令を各頂点に持つフローグラフを示せ．
-    \item 変数$\texttt{j}$に対して，コピー伝播が可能な箇所を示せ．その結果として，命令が削除できる部分があることを示せ．
+    % \item 変数$\texttt{j}$に対して，コピー伝播が可能な箇所を示せ．その結果として，命令が削除できる部分があることを示せ．
     \item $\varphi$関数を消去したフローグラフを示せ．
 \end{list}
 \end{list}
