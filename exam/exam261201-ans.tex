@@ -1,22 +1,287 @@
 \documentclass[dvipdfmx]{jarticle}
-\hoffset=-25mm
-\setlength{\textwidth}{16cm}
+\usepackage{amssymb,amsmath}
 \usepackage{fancyvrb}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes,arrows.meta}
+\hoffset=-25mm \voffset=-25mm
+\setlength{\textwidth}{17cm}
+\setlength{\textheight}{24cm}
 \newcounter{coffee}
 \newcounter{bean}
 \newcounter{soy}
 \newcommand{\tteq}{\texttt{=}}
 \newcommand{\ttast}{\texttt{*}}
 \newcommand{\tti}{\texttt{i}}
-\usepackage{tikz}
-\usetikzlibrary{calc,shapes}
 \begin{document}
+\begin{flushright}
+    \verb|2026/12/1|
+\end{flushright}
 \begin{center}
 {\bf\Large
   2026年度　コンパイラ　定期試験問題　解答例
 }
 \end{center}
-\begin{list}{[\arabic{coffee}]}{\usecounter{coffee}}
-\item 
+
+\begin{list}{{\bf\large [\arabic{coffee}]}}{\usecounter{coffee}}
+\item
+  \begin{list}{(\arabic{bean})}{\usecounter{bean}}
+  \item {\bf 末尾再帰の説明と変換理由：}\\
+    関数の定義において，再帰呼び出しがその関数の実行の最後（末尾位置）で行われ，その再帰呼び出しの返り値がそのまま呼び出し元の返り値となり，再帰呼び出しからの復帰後に一切の計算や処理を行わない形の再帰を{\bf 末尾再帰}という．\\
+    末尾再帰では，再帰呼び出しから戻った後に現在の駆動レコード（スタックフレーム）内の局所変数や中間状態を参照する必要がないため，新たな駆動レコードをスタックに積む代わりに，引数変数を新しい実引数の値に更新（代入）した上で関数の先頭へ無条件ジャンプ（ループ）する繰り返し構造に置き換えることで，再帰呼び出しのない等価なプログラムに変換できる．
+
+  \item {\bf レジスタ割当が無向グラフの彩色問題に帰着できる理由：}\\
+    各変数の生存期間（変数が定義されてからその定義が最後に参照されるまでの範囲）を解析し，各変数を頂点，生存期間が重なる2つの変数の間に辺を張った無向グラフ（{\bf レジスタ干渉グラフ}）を構成する．\\
+    生存期間が重なる変数同士（辺で結ばれた隣接頂点同士）には同じレジスタを割り当てることができず，生存期間が重ならない変数同士（辺で結ばれていない頂点同士）には同じレジスタを割り当てることができる．したがって，利用可能な $k$ 個のレジスタを $k$ 種類の色と見なせば，レジスタ割当はレジスタ干渉グラフにおいて隣接する頂点同士に異なる色を割り当てる {\bf $k$-彩色問題}にそのまま帰着できる．
+  \end{list}
+
+\item
+  \begin{list}{(\arabic{bean})}{\usecounter{bean}}
+  \item {\bf $\mathsf{First}_1(S)$, $\mathsf{First}_1(A)$, $\mathsf{Follow}_1(A)$ の計算：}
+    \[
+      \mathsf{First}_1(S) = \{a, b, c\}, \qquad
+      \mathsf{First}_1(A) = \{c, \varepsilon\}, \qquad
+      \mathsf{Follow}_1(A) = \{a, b\}
+    \]
+    （理由：$A\rightarrow c\;A \mid \varepsilon$ より $\mathsf{First}_1(A)=\{c,\varepsilon\}$．$B\rightarrow a, C\rightarrow b$ と $S\rightarrow A\;B \mid b\;A\;C$ より $\mathsf{First}_1(S)=(\mathsf{First}_1(A)\backslash\{\varepsilon\})\cup\mathsf{First}_1(B)\cup\{b\}=\{a,b,c\}$．また規則 $1, 2$ の右辺の $A$ の直後に来る記号から $\mathsf{Follow}_1(A)=\mathsf{First}_1(B)\cup\mathsf{First}_1(C)=\{a,b\}$．）
+
+  \item {\bf $G$ の下向き構文解析表：}\\
+    各生成規則の $\mathsf{Director}$ は以下の通りである．
+    \[
+      \begin{array}{ll}
+        \mathsf{Director}(S', S\;\#) = \{a,b,c\}, & \\
+        \mathsf{Director}(S, A\;B) = \{a,c\}, & \mathsf{Director}(S, b\;A\;C) = \{b\}, \\
+        \mathsf{Director}(A, c\;A) = \{c\}, & \mathsf{Director}(A, \varepsilon) = \mathsf{Follow}_1(A) = \{a,b\}, \\
+        \mathsf{Director}(B, a) = \{a\}, & \mathsf{Director}(C, b) = \{b\}
+      \end{array}
+    \]
+    よって下向き構文解析表は以下のようになる（$S'$ の行は省略可，規則番号のみでも可）．
+    \begin{center}
+      \begin{tabular}{|c|c|c|c|c|}\hline
+        非終端記号 & $a$ & $b$ & $c$ & $\#$ \\\hline
+        ($S'$) & ($0:\ S'\rightarrow S\;\#$) & ($0:\ S'\rightarrow S\;\#$) & ($0:\ S'\rightarrow S\;\#$) & \\\hline
+        $S$ & $1:\ S\rightarrow A\;B$ & $2:\ S\rightarrow b\;A\;C$ & $1:\ S\rightarrow A\;B$ & \\\hline
+        $A$ & $4:\ A\rightarrow\varepsilon$ & $4:\ A\rightarrow\varepsilon$ & $3:\ A\rightarrow c\;A$ & \\\hline
+        $B$ & $5:\ B\rightarrow a$ & & & \\\hline
+        $C$ & & $6:\ C\rightarrow b$ & & \\\hline
+      \end{tabular}
+    \end{center}
+
+  \item {\bf $G$ は LL(1) 解析可能か：}\\
+    {\bf 答え：} LL(1) 解析可能である．\\
+    {\bf 理由：} (2) の下向き構文解析表の各欄に生成規則が高々1つしか入らず，規則の衝突（重複）が生じないため（$\mathsf{Director}(S, A\;B)\cap\mathsf{Director}(S, b\;A\;C)=\varnothing$ かつ $\mathsf{Director}(A, c\;A)\cap\mathsf{Director}(A, \varepsilon)=\varnothing$）．
+
+  \item {\bf LR(0) オートマトンの各状態 (a)$\sim$(j) に入る LR(0) 項：}
+    \[
+      \begin{array}{rll}
+        \text{(a)} & (I_1): & [S'\rightarrow S\bullet\#] \\[2pt]
+        \text{(b)} & (I_2): & [S\rightarrow A\bullet B],\quad [B\rightarrow\bullet a] \\[2pt]
+        \text{(c)} & (I_3): & [A\rightarrow c\bullet A],\quad [A\rightarrow\bullet c\;A],\quad [A\rightarrow\bullet] \\[2pt]
+        \text{(d)} & (I_4): & [S\rightarrow b\bullet A\;C],\quad [A\rightarrow\bullet c\;A],\quad [A\rightarrow\bullet] \\[2pt]
+        \text{(e)} & (I_5): & [S\rightarrow A\;B\bullet] \\[2pt]
+        \text{(f)} & (I_6): & [B\rightarrow a\bullet] \\[2pt]
+        \text{(g)} & (I_7): & [S\rightarrow b\;A\bullet C],\quad [C\rightarrow\bullet b] \\[2pt]
+        \text{(h)} & (I_8): & [A\rightarrow c\;A\bullet] \\[2pt]
+        \text{(i)} & (I_9): & [S\rightarrow b\;A\;C\bullet] \\[2pt]
+        \text{(j)} & (I_{10}): & [C\rightarrow b\bullet]
+      \end{array}
+    \]
+
+  \item {\bf SLR(1) 構文解析表：}\\
+    $\mathsf{Follow}_1(S)=\mathsf{Follow}_1(B)=\mathsf{Follow}_1(C)=\{\#\}$，$\mathsf{Follow}_1(A)=\{a,b\}$ より，SLR(1) 構文解析表は以下のようになる．
+    \begin{center}
+      \begin{tabular}{|c|c|c|c|c||c|c|c|c|}\hline
+        \multirow{2}{*}{状態} & \multicolumn{4}{c||}{$\mathsf{Action}$} & \multicolumn{4}{c|}{$\mathsf{Goto}$} \\\cline{2-9}
+        & $a$ & $b$ & $c$ & $\#$ & $S$ & $A$ & $B$ & $C$ \\\hline
+        $I_0$ & $\mathsf{r4}$ & $\mathsf{s4 / r4}$ & $\mathsf{s3}$ & & $1$ & $2$ & & \\\hline
+        $I_1$ & & & & $\mathsf{acc}$ & & & & \\\hline
+        $I_2$ & $\mathsf{s6}$ & & & & & & $5$ & \\\hline
+        $I_3$ & $\mathsf{r4}$ & $\mathsf{r4}$ & $\mathsf{s3}$ & & & $8$ & & \\\hline
+        $I_4$ & $\mathsf{r4}$ & $\mathsf{r4}$ & $\mathsf{s3}$ & & & $7$ & & \\\hline
+        $I_5$ & & & & $\mathsf{r1}$ & & & & \\\hline
+        $I_6$ & & & & $\mathsf{r5}$ & & & & \\\hline
+        $I_7$ & & $\mathsf{s10}$ & & & & & & $9$ \\\hline
+        $I_8$ & $\mathsf{r3}$ & $\mathsf{r3}$ & & & & & & \\\hline
+        $I_9$ & & & & $\mathsf{r2}$ & & & & \\\hline
+        $I_{10}$ & & & & $\mathsf{r6}$ & & & & \\\hline
+      \end{tabular}
+    \end{center}
+
+  \item {\bf $G$ は SLR(1) 解析可能か：}\\
+    {\bf 答え：} SLR(1) 解析可能ではない．\\
+    {\bf 理由：} 状態 $I_0$ にシフト項 $[S\rightarrow\bullet b\;A\;C]$ と還元項 $[A\rightarrow\bullet]$ がともに含まれており，$b\in\mathsf{Follow}_1(A)=\{a,b\}$ であるため，$\mathsf{Action}(I_0, b)$ においてシフト動作 $\mathsf{s4}$ と還元動作 $\mathsf{r4}$ の {\bf shift/reduce 衝突（競合）}が生じるから．
+  \end{list}
+
+\newpage
+\item
+  \begin{list}{(\arabic{bean})}{\usecounter{bean}}
+  \item {\bf 支配木：}
+    \begin{center}
+      \begin{tikzpicture}[level distance=11mm, sibling distance=22mm, every node/.style={draw,circle,inner sep=2pt}]
+        \node (D1) at (0,0) {$B_1$};
+        \node (D2) at (0,-1.1) {$B_2$};
+        \node (D3) at (-1.5,-2.2) {$B_3$};
+        \node (D8) at (1.5,-2.2) {$B_8$};
+        \node (D4) at (-3.3,-3.3) {$B_4$};
+        \node (D6) at (-1.5,-3.3) {$B_6$};
+        \node (D7) at (0.3,-3.3) {$B_7$};
+        \node (D5) at (-3.3,-4.4) {$B_5$};
+        \path[-{Stealth[scale=1.2]}]
+          (D1) edge (D2)
+          (D2) edge (D3)
+          (D2) edge (D8)
+          (D3) edge (D4)
+          (D3) edge (D6)
+          (D3) edge (D7)
+          (D4) edge (D5);
+      \end{tikzpicture}
+    \end{center}
+
+  \item {\bf 各変数（\texttt{i, j, x, y, a}）の合流条件を満たす基本ブロック集合 $J^+$（$=DF^+$）：}\\
+    各変数 $v$ の定義（代入）を含む基本ブロックの集合を $S^v_0$ とし，$DF_1 = DF(S^v_0)$，$DF_{k+1} = DF(S^v_0 \cup DF_k)$ の不動点として $J^+(S^v_0)=DF^+(S^v_0)$ を計算する．
+    \begin{itemize}
+      \item 変数 \texttt{i}：$S^{\texttt{i}}_0 = \{B_1, B_7\}$\\
+        $DF_1 = DF(B_1)\cup DF(B_7) = \{B_2\}$，$DF_2 = DF(\{B_1, B_2, B_7\}) = \{B_2\}$ より，
+        \[ J^+(S^{\texttt{i}}_0) = \{B_2\} \]
+      \item 変数 \texttt{j}：$S^{\texttt{j}}_0 = \{B_1, B_3, B_4\}$\\
+        $DF_1 = DF(B_1)\cup DF(B_3)\cup DF(B_4) = \{B_2, B_4, B_7, B_8\}$，\\
+        $DF_2 = DF(\{B_1, B_2, B_3, B_4, B_7, B_8\}) = \{B_2, B_4, B_7, B_8\}$ より，
+        \[ J^+(S^{\texttt{j}}_0) = \{B_2, B_4, B_7, B_8\} \]
+        （※変数 \texttt{j} は $B_4$ 以外では参照されないため，生存解析を考慮した場合（pruned SSA）は $\{B_4\}$ のみとなる．）
+      \item 変数 \texttt{x}：$S^{\texttt{x}}_0 = \{B_1, B_5, B_6\}$\\
+        $DF_1 = DF(B_1)\cup DF(B_5)\cup DF(B_6) = \{B_7, B_8\}$，\\
+        $DF_2 = DF(\{B_1, B_5, B_6, B_7, B_8\}) = \{B_2, B_7, B_8\}$，$DF_3 = DF_2$ より，
+        \[ J^+(S^{\texttt{x}}_0) = \{B_2, B_7, B_8\} \]
+      \item 変数 \texttt{y}：$S^{\texttt{y}}_0 = \{B_1, B_4\}$\\
+        $DF_1 = DF(B_1)\cup DF(B_4) = \{B_4, B_7\}$，\\
+        $DF_2 = DF(\{B_1, B_4, B_7\}) = \{B_2, B_4, B_7\}$，$DF_3 = DF(\{B_1, B_2, B_4, B_7\}) = \{B_2, B_4, B_7\}$ より，
+        \[ J^+(S^{\texttt{y}}_0) = \{B_2, B_4, B_7\} \]
+      \item 変数 \texttt{a}：$S^{\texttt{a}}_0 = \{B_8\}$\\
+        $DF_1 = DF(B_8) = \varnothing$ より，
+        \[ J^+(S^{\texttt{a}}_0) = \varnothing \]
+    \end{itemize}
+
+  \newpage
+  \item {\bf $\varphi$関数を挿入した SSA 形式のフローグラフ：}\\
+    （※変数の添字番号の付け方は一意であれば任意．また，変数 \texttt{j} の不要な $\varphi$関数を省略したものも正解とする．）
+    \begin{center}
+      \scalebox{0.52}{
+        \begin{tikzpicture}
+          \node[draw,label={150:$B_1$}] (B1) at (0,0.4) {$\begin{array}{ll}
+              & \texttt{x}_1\texttt{ = 0}\\
+              & \texttt{y}_1\texttt{ = 1}\\
+              & \texttt{i}_1\texttt{ = 0}\\
+              & \texttt{j}_1\texttt{ = 0}
+          \end{array}$};
+          \node[draw,label={180:$B_2$}] (B2) at (0,-2.3) {$\begin{array}{ll}
+              & \texttt{x}_2\texttt{ = }\varphi(\texttt{x}_1,\texttt{x}_5)\\
+              & \texttt{y}_2\texttt{ = }\varphi(\texttt{y}_1,\texttt{y}_5)\\
+              & \texttt{i}_2\texttt{ = }\varphi(\texttt{i}_1,\texttt{i}_3)\\
+              & \texttt{j}_2\texttt{ = }\varphi(\texttt{j}_1,\texttt{j}_6)\\
+              & \texttt{if-not i}_2\texttt{ < 10 goto L1}
+          \end{array}$};
+          \node[draw,label={170:$B_3$}] (B3) at (-2.3,-4.8) {$\begin{array}{ll}
+              & \texttt{j}_3\texttt{ = i}_2\\
+              & \texttt{if x}_2\texttt{ > 50 goto L2}
+          \end{array}$};
+          \node[draw,label={30:$B_4$}] (B4) at (-4.2,-7.6) {$\begin{array}{ll}
+              \texttt{L3:} & \texttt{y}_3\texttt{ = }\varphi(\texttt{y}_2,\texttt{y}_4)\\
+              & \texttt{j}_4\texttt{ = }\varphi(\texttt{j}_3,\texttt{j}_5)\\
+              & \texttt{y}_4\texttt{ = y}_3\texttt{ * 2}\\
+              & \texttt{j}_5\texttt{ = j}_4\texttt{ + 1}\\
+              & \texttt{if j}_5\texttt{ < 5 goto L3}
+          \end{array}$};
+          \node[draw,label={180:$B_5$}] (B5) at (-4.2,-10.4) {$\begin{array}{ll}
+              & \texttt{x}_3\texttt{ = x}_2\texttt{ + y}_4
+          \end{array}$};
+          \node[draw,label={165:$B_6$}] (B6) at (1.5,-7.6) {$\begin{array}{ll}
+              \texttt{L2:} & \texttt{x}_4\texttt{ = x}_2\texttt{ - 10}\\
+              & \texttt{if y}_2\texttt{ > 100 goto L1}
+          \end{array}$};
+          \node[draw,label={180:$B_7$}] (B7) at (0,-11.8) {$\begin{array}{ll}
+              & \texttt{x}_5\texttt{ = }\varphi(\texttt{x}_3,\texttt{x}_4)\\
+              & \texttt{y}_5\texttt{ = }\varphi(\texttt{y}_4,\texttt{y}_2)\\
+              & \texttt{j}_6\texttt{ = }\varphi(\texttt{j}_5,\texttt{j}_3)\\
+              & \texttt{i}_3\texttt{ = i}_2\texttt{ + 1}
+          \end{array}$};
+          \node[draw,label={175:$B_8$}] (B8) at (3.2,-4.8) {$\begin{array}{ll}
+              \texttt{L1:} & \texttt{x}_6\texttt{ = }\varphi(\texttt{x}_2,\texttt{x}_4)\\
+              & \texttt{j}_7\texttt{ = }\varphi(\texttt{j}_2,\texttt{j}_3)\\
+              & \texttt{a}_1\texttt{ = x}_6\texttt{ + y}_2\\
+              & \texttt{return a}_1
+          \end{array}$};
+          \path[-{Stealth[scale=1.5]}] (B1) edge (B2) (B2) edge (B3) (B2) edge (B8);
+          \path[-{Stealth[scale=1.5]}] (B3) edge (B4) (B3) edge (B6);
+          \path[-{Stealth[scale=1.5]}] (B4) edge (B5) (B5) edge (B7) (B6) edge (B7);
+          \path[-{Stealth[scale=1.5]}] (B4) [out=225,in=135,looseness=4.5] edge (B4);
+          \path[-{Stealth[scale=1.5]}] (B7) [out=330,in=25,looseness=2.4] edge (B2);
+          \path[-{Stealth[scale=1.5]}] (B6) [out=320,in=45,looseness=2.2] edge (B8);
+        \end{tikzpicture}
+      }
+    \end{center}
+
+  \item {\bf $\varphi$関数を消去したフローグラフ：}\\
+    （※$B_1\rightarrow B_2, B_5\rightarrow B_7, B_7\rightarrow B_2$ の辺上にも新ブロックを挿入した形や，不要な変数 \texttt{j} の代入を省いた形も正解とする．）
+    \begin{center}
+      \scalebox{0.50}{
+        \begin{tikzpicture}
+          \node[draw,label={150:$B_1$}] (B1) at (0,1.2) {$\begin{array}{ll}
+              & \texttt{x}_1\texttt{ = 0;\ y}_1\texttt{ = 1;\ i}_1\texttt{ = 0;\ j}_1\texttt{ = 0}\\
+              & \texttt{x}_2\texttt{ = x}_1\texttt{;\ y}_2\texttt{ = y}_1\texttt{;\ i}_2\texttt{ = i}_1\texttt{;\ j}_2\texttt{ = j}_1
+          \end{array}$};
+          \node[draw,label={180:$B_2$}] (B2) at (0,-1.0) {$\begin{array}{ll}
+              & \texttt{if-not i}_2\texttt{ < 10 goto L1}
+          \end{array}$};
+          \node[draw,label={170:$B_3$}] (B3) at (-2.5,-2.8) {$\begin{array}{ll}
+              & \texttt{j}_3\texttt{ = i}_2\\
+              & \texttt{if x}_2\texttt{ > 50 goto L2}
+          \end{array}$};
+          \node[draw,label={180:$B_{3,4}$}] (B34) at (-4.5,-4.7) {$\begin{array}{ll}
+              & \texttt{y}_3\texttt{ = y}_2\texttt{;\ j}_4\texttt{ = j}_3
+          \end{array}$};
+          \node[draw,label={30:$B_4$}] (B4) at (-4.5,-6.8) {$\begin{array}{ll}
+              \texttt{L3:} & \texttt{y}_4\texttt{ = y}_3\texttt{ * 2}\\
+              & \texttt{j}_5\texttt{ = j}_4\texttt{ + 1}\\
+              & \texttt{if j}_5\texttt{ < 5 goto L3'}
+          \end{array}$};
+          \node[draw,label={180:$B_{4,4}$}] (B44) at (-8.6,-6.8) {$\begin{array}{ll}
+              \texttt{L3':} & \texttt{y}_3\texttt{ = y}_4\\
+              & \texttt{j}_4\texttt{ = j}_5
+          \end{array}$};
+          \node[draw,label={180:$B_5$}] (B5) at (-4.5,-9.5) {$\begin{array}{ll}
+              & \texttt{x}_3\texttt{ = x}_2\texttt{ + y}_4\\
+              & \texttt{x}_5\texttt{ = x}_3\texttt{;\ y}_5\texttt{ = y}_4\texttt{;\ j}_6\texttt{ = j}_5
+          \end{array}$};
+          \node[draw,label={165:$B_6$}] (B6) at (1.5,-5.8) {$\begin{array}{ll}
+              \texttt{L2:} & \texttt{x}_4\texttt{ = x}_2\texttt{ - 10}\\
+              & \texttt{if y}_2\texttt{ > 100 goto L1'}
+          \end{array}$};
+          \node[draw,label={0:$B_{6,7}$}] (B67) at (2.2,-8.8) {$\begin{array}{ll}
+              & \texttt{x}_5\texttt{ = x}_4\texttt{;\ y}_5\texttt{ = y}_2\texttt{;\ j}_6\texttt{ = j}_3
+          \end{array}$};
+          \node[draw,label={180:$B_7$}] (B7) at (0,-11.5) {$\begin{array}{ll}
+              & \texttt{i}_3\texttt{ = i}_2\texttt{ + 1}\\
+              & \texttt{x}_2\texttt{ = x}_5\texttt{;\ y}_2\texttt{ = y}_5\texttt{;\ i}_2\texttt{ = i}_3\texttt{;\ j}_2\texttt{ = j}_6
+          \end{array}$};
+          \node[draw,label={90:$B_{2,8}$}] (B28) at (3.5,-2.3) {$\begin{array}{ll}
+              \texttt{L1:} & \texttt{x}_6\texttt{ = x}_2\texttt{;\ j}_7\texttt{ = j}_2
+          \end{array}$};
+          \node[draw,label={0:$B_{6,8}$}] (B68) at (4.5,-6.8) {$\begin{array}{ll}
+              \texttt{L1':} & \texttt{x}_6\texttt{ = x}_4\texttt{;\ j}_7\texttt{ = j}_3
+          \end{array}$};
+          \node[draw,label={0:$B_8$}] (B8) at (4.0,-4.4) {$\begin{array}{ll}
+              & \texttt{a}_1\texttt{ = x}_6\texttt{ + y}_2\\
+              & \texttt{return a}_1
+          \end{array}$};
+          \path[-{Stealth[scale=1.5]}] (B1) edge (B2) (B2) edge (B3) (B2) edge (B28) (B28) edge (B8);
+          \path[-{Stealth[scale=1.5]}] (B3) edge (B34) (B34) edge (B4) (B3) edge (B6);
+          \path[-{Stealth[scale=1.5]}] (B4) edge (B5) (B5) edge (B7) (B6) edge (B67) (B67) edge (B7);
+          \path[-{Stealth[scale=1.5]}] (B4) edge (B44) (B44) [out=60,in=150] edge (B4);
+          \path[-{Stealth[scale=1.5]}] (B6) edge (B68) (B68) edge (B8);
+          \path[-{Stealth[scale=1.5]}] (B7) [out=345,in=15,looseness=2.4] edge (B2);
+        \end{tikzpicture}
+      }
+    \end{center}
+  \end{list}
 \end{list}
 \end{document}
