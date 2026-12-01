@@ -43,23 +43,13 @@
       \mathsf{First}_1(A) = \{c, \varepsilon\}, \qquad
       \mathsf{Follow}_1(A) = \{a, b\}
     \]
-    （理由：$A\rightarrow c\;A \mid \varepsilon$ より $\mathsf{First}_1(A)=\{c,\varepsilon\}$．$B\rightarrow a, C\rightarrow b$ と $S\rightarrow A\;B \mid b\;A\;C$ より $\mathsf{First}_1(S)=(\mathsf{First}_1(A)\backslash\{\varepsilon\})\cup\mathsf{First}_1(B)\cup\{b\}=\{a,b,c\}$．また規則 $1, 2$ の右辺の $A$ の直後に来る記号から $\mathsf{Follow}_1(A)=\mathsf{First}_1(B)\cup\mathsf{First}_1(C)=\{a,b\}$．）
+    % （理由：$A\rightarrow c\;A \mid \varepsilon$ より $\mathsf{First}_1(A)=\{c,\varepsilon\}$．$B\rightarrow a, C\rightarrow b$ と $S\rightarrow A\;B \mid b\;A\;C$ より $\mathsf{First}_1(S)=(\mathsf{First}_1(A)\backslash\{\varepsilon\})\cup\mathsf{First}_1(B)\cup\{b\}=\{a,b,c\}$．また規則 $1, 2$ の右辺の $A$ の直後に来る記号から $\mathsf{Follow}_1(A)=\mathsf{First}_1(B)\cup\mathsf{First}_1(C)=\{a,b\}$．）
 
   \item {\bf $G$ の下向き構文解析表：}\\
-    各生成規則の $\mathsf{Director}$ は以下の通りである．
-    \[
-      \begin{array}{ll}
-        \mathsf{Director}(S', S\;\#) = \{a,b,c\}, & \\
-        \mathsf{Director}(S, A\;B) = \{a,c\}, & \mathsf{Director}(S, b\;A\;C) = \{b\}, \\
-        \mathsf{Director}(A, c\;A) = \{c\}, & \mathsf{Director}(A, \varepsilon) = \mathsf{Follow}_1(A) = \{a,b\}, \\
-        \mathsf{Director}(B, a) = \{a\}, & \mathsf{Director}(C, b) = \{b\}
-      \end{array}
-    \]
-    よって下向き構文解析表は以下のようになる（$S'$ の行は省略可，規則番号のみでも可）．
     \begin{center}
       \begin{tabular}{|c|c|c|c|c|}\hline
         非終端記号 & $a$ & $b$ & $c$ & $\#$ \\\hline
-        ($S'$) & ($0:\ S'\rightarrow S\;\#$) & ($0:\ S'\rightarrow S\;\#$) & ($0:\ S'\rightarrow S\;\#$) & \\\hline
+        $S'$ & $0:\ S'\rightarrow S\;\#$ & $0:\ S'\rightarrow S\;\#$ & $0:\ S'\rightarrow S\;\#$ & \\\hline
         $S$ & $1:\ S\rightarrow A\;B$ & $2:\ S\rightarrow b\;A\;C$ & $1:\ S\rightarrow A\;B$ & \\\hline
         $A$ & $4:\ A\rightarrow\varepsilon$ & $4:\ A\rightarrow\varepsilon$ & $3:\ A\rightarrow c\;A$ & \\\hline
         $B$ & $5:\ B\rightarrow a$ & & & \\\hline
@@ -67,9 +57,9 @@
       \end{tabular}
     \end{center}
 
-  \item {\bf $G$ は LL(1) 解析可能か：}\\
-    {\bf 答え：} LL(1) 解析可能である．\\
-    {\bf 理由：} (2) の下向き構文解析表の各欄に生成規則が高々1つしか入らず，規則の衝突（重複）が生じないため（$\mathsf{Director}(S, A\;B)\cap\mathsf{Director}(S, b\;A\;C)=\varnothing$ かつ $\mathsf{Director}(A, c\;A)\cap\mathsf{Director}(A, \varepsilon)=\varnothing$）．
+  \item {\bf $G$ は LL(1) 解析可能性：}\\
+    LL(1) 解析可能である．\\
+    (2) の下向き構文解析表の各欄に生成規則が高々1つしか入らず，規則の衝突（重複）が生じないため．
 
   \item {\bf LR(0) オートマトンの各状態 (a)$\sim$(j) に入る LR(0) 項：}
     \[
@@ -107,12 +97,12 @@
       \end{tabular}
     \end{center}
 
-  \item {\bf $G$ は SLR(1) 解析可能か：}\\
-    {\bf 答え：} SLR(1) 解析可能ではない．\\
-    {\bf 理由：} 状態 $I_0$ にシフト項 $[S\rightarrow\bullet b\;A\;C]$ と還元項 $[A\rightarrow\bullet]$ がともに含まれており，$b\in\mathsf{Follow}_1(A)=\{a,b\}$ であるため，$\mathsf{Action}(I_0, b)$ においてシフト動作 $\mathsf{s4}$ と還元動作 $\mathsf{r4}$ の {\bf shift/reduce 衝突（競合）}が生じるから．
+  \item {\bf $G$ は SLR(1) 解析可能性：}\\
+    SLR(1) 解析可能ではない．\\
+    状態 $I_0$ にシフト項 $[S\rightarrow\bullet b\;A\;C]$ と還元項 $[A\rightarrow\bullet]$ がともに含まれており，$b\in\mathsf{Follow}_1(A)=\{a,b\}$ であるため，$\mathsf{Action}(I_0, b)$ においてシフト動作 $\mathsf{s4}$ と還元動作 $\mathsf{r4}$ の {\bf shift/reduce 衝突（競合）}が生じるから．
   \end{list}
 
-\newpage
+  \newpage
 \item
   \begin{list}{(\arabic{bean})}{\usecounter{bean}}
   \item {\bf 支配木：}
@@ -165,7 +155,7 @@
   \item {\bf $\varphi$関数を挿入した SSA 形式のフローグラフ：}\\
     （※変数の添字番号の付け方は一意であれば任意．また，変数 \texttt{j} の不要な $\varphi$関数を省略したものも正解とする．）
     \begin{center}
-      \scalebox{0.52}{
+      \scalebox{0.75}{
         \begin{tikzpicture}
           \node[draw,label={150:$B_1$}] (B1) at (0,0.4) {$\begin{array}{ll}
               & \texttt{x}_1\texttt{ = 0}\\
@@ -221,9 +211,9 @@
     \end{center}
 
   \item {\bf $\varphi$関数を消去したフローグラフ：}\\
-    （※$B_1\rightarrow B_2, B_5\rightarrow B_7, B_7\rightarrow B_2$ の辺上にも新ブロックを挿入した形や，不要な変数 \texttt{j} の代入を省いた形も正解とする．）
+
     \begin{center}
-      \scalebox{0.50}{
+      \scalebox{0.75}{
         \begin{tikzpicture}
           \node[draw,label={150:$B_1$}] (B1) at (0,1.2) {$\begin{array}{ll}
               & \texttt{x}_1\texttt{ = 0;\ y}_1\texttt{ = 1;\ i}_1\texttt{ = 0;\ j}_1\texttt{ = 0}\\
@@ -282,6 +272,7 @@
         \end{tikzpicture}
       }
     \end{center}
+        $B_1\rightarrow B_2, B_5\rightarrow B_7, B_7\rightarrow B_2$ の辺上にも新ブロックを挿入した形や，不要な変数 \texttt{j} の代入を省いた形も正解とする．
   \end{list}
 \end{list}
 \end{document}
