@@ -1,0 +1,194 @@
+\documentclass[dvipdfmx]{jarticle}
+\hoffset=-25mm
+\voffset=-20mm
+\setlength{\textheight}{25.5cm}
+\setlength{\textwidth}{17cm}
+\pagestyle{empty}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes,arrows.meta}
+\newcounter{coffee}
+\newcounter{bean}
+\begin{document}
+\begin{center}
+{\large\bf コンパイラ演習課題(8)解答例}
+\end{center}
+
+\begin{list}{{\bf [\arabic{coffee}]}}{\usecounter{coffee}}
+\item 前回(11月13日出題)課題 [2](4) のSSA形式において，$\varphi$関数を含む頂点は $v_2$ と $v_3$ である．
+\begin{itemize}
+  \item $v_2$ の先行頂点のうち，$v_1$ は $v_2$ を唯一の後続頂点として持つため，$v_1$ の末尾に $i_2=i_1$, $c_2=c_1$, $d_2=d_1$, $e_2=e_1$ を追加する．
+  \item $v_2$ の先行頂点 $v_5$ は複数の後続頂点（$v_2, v_6$）を持ち，$v_2$ の先行頂点も複数であるため，$v_5$ と $v_2$ の間に新たな頂点 $w_1$（ラベル \texttt{L4:}）を挿入し，そこに $i_2=i_3$, $c_2=c_3$, $d_2=d_5$, $e_2=e_4$ および \texttt{goto L1} を配置する（$v_5$ の分岐先を \texttt{L4} に変更する）．
+  \item $v_3$ の先行頂点 $v_2, v_4$ はいずれも $v_3$ を唯一の後続頂点として持つため，$v_2$ の末尾に $d_4=d_3$, $e_4=e_3$ を，$v_4$ の \texttt{goto L2} の前に $d_4=d_6$, $e_4=e_5$ を追加する．
+\end{itemize}
+
+これにより，$\varphi$関数を消去したフローグラフは以下のようになる．
+
+\begin{center}
+\scalebox{0.85}{
+\begin{tikzpicture}[>=Stealth]
+  \node [draw,rectangle,label={above left:$v_1$}] (V1) at (0,0)
+    {$\begin{array}{l}
+      a_1=1\\b_1=2\\i_1=0\\c_1=0\\d_1=0\\e_1=0\\
+      i_2=i_1\\c_2=c_1\\d_2=d_1\\e_2=e_1
+    \end{array}$};
+  \node [draw,rectangle,label={above left:$v_2$}] (V2) at (0,-4.8)
+    {$\begin{array}{ll}
+      \texttt{L1:} & c_3=a_1+b_1\\
+                   & d_3=c_3-a_1\\
+                   & e_3=0\\
+                   & d_4=d_3\\
+                   & e_4=e_3
+    \end{array}$};
+  \node [draw,rectangle,label={above left:$v_3$}] (V3) at (0,-8.3)
+    {$\begin{array}{ll}
+      \texttt{L2:} & d_5=b_1+d_4\\
+                   & \texttt{if}\ e_4\texttt{>=10 goto L3}
+    \end{array}$};
+  \node [draw,rectangle,label={below left:$v_4$}] (V4) at (-3.2,-11.6)
+    {$\begin{array}{l}
+      d_6=a_1+c_3\\
+      e_5=e_4+1\\
+      d_4=d_6\\
+      e_4=e_5\\
+      \texttt{goto L2}
+    \end{array}$};
+  \node [draw,rectangle,label={above right:$v_5$}] (V5) at (3.2,-11.0)
+    {$\begin{array}{ll}
+      \texttt{L3:} & i_3=i_2+1\\
+                   & \texttt{if}\ i_3\texttt{<10 goto L4}
+    \end{array}$};
+  \node [draw,rectangle,fill=gray!15,label={above right:$w_1$}] (W1) at (5.8,-6.5)
+    {$\begin{array}{ll}
+      \texttt{L4:} & i_2=i_3\\
+                   & c_2=c_3\\
+                   & d_2=d_5\\
+                   & e_2=e_4\\
+                   & \texttt{goto L1}
+    \end{array}$};
+  \node [draw,rectangle,label={above left:$v_6$}] (V6) at (3.2,-13.4)
+    {$\begin{array}{l}
+      a_2=d_5*b_1
+    \end{array}$};
+
+  \draw[->] (V1) -- (V2);
+  \draw[->] (V2) -- (V3);
+  \draw[->] (V3) -- (V4);
+  \draw[->] (V3) -- (V5);
+  \draw[->] (V5) -- (V6);
+  \draw[->] (V4.west) to [out=150,in=190,looseness=1.1] (V3.west);
+  \draw[->] (V5.east) to [out=20,in=270,looseness=0.9] (W1.south);
+  \draw[->] (W1.north) to [out=90,in=0,looseness=0.9] (V2.east);
+\end{tikzpicture}}
+\end{center}
+{\small （注：$c_2, d_2, e_2$ はブロック内で一度も参照されないため不要コード除去により削除可能であるが，ここではすべての$\varphi$関数を機械的に消去した形を示している．）}
+
+\newpage
+\item
+\begin{list}{(\arabic{bean})}{\usecounter{bean}}
+  \item 各行 $I_k$ ($k=1,2,3$) について $Use[I_k], Def[I_k]$ を求め，出口の生存変数集合 $Out[I_3]=\{\texttt{d},\texttt{e}\}$ から後ろ向きデータフロー方程式
+  \[
+    In[I_k] = Use[I_k] \cup (Out[I_k] - Def[I_k]), \qquad Out[I_k] = In[I_{k+1}]
+  \]
+  を適用すると以下のようになる．
+
+  \begin{center}
+  \begin{tabular}{cc}
+    \begin{tabular}{|c|c|c|c|c|c|}\hline
+      行 & 命令 & $Use$ & $Def$ & $In$（前） & $Out$（後） \\\hline
+      1 & \verb|c=a*b| & $\{\texttt{a},\texttt{b}\}$ & $\{\texttt{c}\}$ & $\{\texttt{a},\texttt{b}\}$ & $\{\texttt{b},\texttt{c}\}$ \\\hline
+      2 & \verb|d=b+c| & $\{\texttt{b},\texttt{c}\}$ & $\{\texttt{d}\}$ & $\{\texttt{b},\texttt{c}\}$ & $\{\texttt{c},\texttt{d}\}$ \\\hline
+      3 & \verb|e=d*c| & $\{\texttt{c},\texttt{d}\}$ & $\{\texttt{e}\}$ & $\{\texttt{c},\texttt{d}\}$ & $\{\texttt{d},\texttt{e}\}$ \\\hline
+    \end{tabular}
+    & \quad
+    \begin{tikzpicture}[scale=0.82,baseline=(current bounding box.center)]
+      \node at (3.0,2.2) {\texttt{a}};
+      \node at (3.6,2.2) {\texttt{b}};
+      \node at (4.2,2.2) {\texttt{c}};
+      \node at (4.8,2.2) {\texttt{d}};
+      \node at (5.4,2.2) {\texttt{e}};
+      \node[anchor=west] at (0,1.4) {1: \texttt{c=a*b}};
+      \node[anchor=west] at (0,0.7) {2: \texttt{d=b+c}};
+      \node[anchor=west] at (0,0.0) {3: \texttt{e=d*c}};
+      \draw (-0.1,-0.35) rectangle (2.6,1.75);
+      \draw[dotted] (2.6,1.4) -- (5.8,1.4);
+      \draw[dotted] (2.6,0.7) -- (5.8,0.7);
+      \draw[dotted] (2.6,0.0) -- (5.8,0.0);
+      % a: entry -> line 1
+      \node[draw,circle,minimum size=5pt,inner sep=0pt] (a1) at (3.0,1.4) {};
+      \draw (3.0,1.9) -- (a1);
+      % b: entry -> line 2
+      \node[draw,circle,minimum size=5pt,inner sep=0pt] (b2) at (3.6,0.7) {};
+      \draw (3.6,1.9) -- (b2);
+      % c: line 1 (def) -> line 3 (last use)
+      \node[circle,fill,minimum size=5pt,inner sep=0pt] (c1) at (4.2,1.4) {};
+      \node[draw,circle,minimum size=5pt,inner sep=0pt] (c3) at (4.2,0.0) {};
+      \draw (c1) -- (c3);
+      % d: line 2 (def) -> exit
+      \node[circle,fill,minimum size=5pt,inner sep=0pt] (d2) at (4.8,0.7) {};
+      \draw (d2) -- (4.8,-0.5);
+      % e: line 3 (def) -> exit
+      \node[circle,fill,minimum size=5pt,inner sep=0pt] (e3) at (5.4,0.0) {};
+      \draw (e3) -- (5.4,-0.5);
+    \end{tikzpicture}
+  \end{tabular}
+  \end{center}
+
+  したがって，各行の前後で生存している変数の集合は次の通りである．
+  \begin{itemize}
+    \item 1行目の前（入口）：$\{\texttt{a}, \texttt{b}\}$
+    \item 1行目の後・2行目の前：$\{\texttt{b}, \texttt{c}\}$
+    \item 2行目の後・3行目の前：$\{\texttt{c}, \texttt{d}\}$
+    \item 3行目の後（出口）：$\{\texttt{d}, \texttt{e}\}$
+  \end{itemize}
+
+  \vspace*{6pt}
+  \item (1) より，同時に生存している変数の組は $(\texttt{a},\texttt{b})$, $(\texttt{b},\texttt{c})$, $(\texttt{c},\texttt{d})$, $(\texttt{d},\texttt{e})$ である．
+  よって，頂点集合 $V=\{\texttt{a},\texttt{b},\texttt{c},\texttt{d},\texttt{e}\}$ に対する干渉グラフは次のようになる．
+
+  \begin{center}
+  \begin{tikzpicture}[node/.style={draw,circle,minimum size=7mm,inner sep=1pt}]
+    \node[node] (a) at (0,0) {\texttt{a}};
+    \node[node] (b) at (2,0) {\texttt{b}};
+    \node[node] (c) at (4,0) {\texttt{c}};
+    \node[node] (d) at (6,0) {\texttt{d}};
+    \node[node] (e) at (8,0) {\texttt{e}};
+    \draw (a) -- (b) -- (c) -- (d) -- (e);
+  \end{tikzpicture}
+  \end{center}
+
+  \vspace*{6pt}
+  \item (2) の干渉グラフは閉路を持たない木（2部グラフ）であるため，2色で彩色可能である．
+  たとえば，色1（青：レジスタ $R_1$）を $\{\texttt{a},\texttt{c},\texttt{e}\}$ に，色2（黄：レジスタ $R_2$）を $\{\texttt{b},\texttt{d}\}$ に割り当てると次のようになる（2色の対応を逆にしてもよい）．
+
+  \begin{center}
+  \begin{tikzpicture}[node/.style={draw,circle,minimum size=7mm,inner sep=1pt}]
+    \node[node,fill=blue!30,label={below:$R_1$}] (a) at (0,0) {\texttt{a}};
+    \node[node,fill=yellow!60,label={below:$R_2$}] (b) at (2,0) {\texttt{b}};
+    \node[node,fill=blue!30,label={below:$R_1$}] (c) at (4,0) {\texttt{c}};
+    \node[node,fill=yellow!60,label={below:$R_2$}] (d) at (6,0) {\texttt{d}};
+    \node[node,fill=blue!30,label={below:$R_1$}] (e) at (8,0) {\texttt{e}};
+    \draw (a) -- (b) -- (c) -- (d) -- (e);
+  \end{tikzpicture}
+  \end{center}
+
+  \vspace*{6pt}
+  \item (3) の彩色に従い，$\texttt{a},\texttt{c},\texttt{e}$ に $R_1$，$\texttt{b},\texttt{d}$ に $R_2$ を割り当てる．
+  基本ブロックの入口で $R_1=\texttt{a}$, $R_2=\texttt{b}$ が保持されているとすると，各3番地コードは次のようにレジスタ割当された機械語命令に変換される（3行目では乗算の可換性 $\texttt{d}*\texttt{c}=\texttt{c}*\texttt{d}$ を用いている）．
+
+  \begin{center}
+  \begin{tabular}{llcll}
+    1: & \verb|c=a*b| & $\longrightarrow$ & $R_1 \leftarrow R_1 \ast R_2$ & \quad \verb|MUL R1, R2| \\
+    2: & \verb|d=b+c| & $\longrightarrow$ & $R_2 \leftarrow R_2 + R_1$    & \quad \verb|ADD R2, R1| \\
+    3: & \verb|e=d*c| & $\longrightarrow$ & $R_1 \leftarrow R_1 \ast R_2$ & \quad \verb|MUL R1, R2| \\
+  \end{tabular}
+  \end{center}
+
+  実行終了時（出口）には $R_2$ に \texttt{d}，$R_1$ に \texttt{e} の値が格納されている．
+\end{list}
+\end{list}
+\end{document}
