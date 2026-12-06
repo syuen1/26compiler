@@ -1,0 +1,102 @@
+\documentclass[dvipdfmx]{jarticle}
+\usepackage[utf8]{inputenc}
+\usepackage{url}
+\usepackage{tikz}
+\newcounter{coffee}
+\newcounter{bean}
+\hoffset=-25mm\voffset=-20mm
+\setlength{\textwidth}{17cm}
+\setlength{\textheight}{24cm}
+\pagestyle{empty}
+\begin{document}
+\begin{flushright}
+\verb|2026/12/6|
+\end{flushright}
+\begin{center}
+    {\bf\Large 2026年度 追加レポート課題}\\[10pt]
+    提出期限：2026年12月11日(金) 23:55 (厳守)\quad TACTに提出
+\end{center}
+\vspace*{0.5cm}
+\begin{trivlist}
+\item [$\bullet$]
+\url{https://sites.google.com/sqlab.jp/26compiler/how-to-make-report}の方法でPDFファイルで答案を作成し、期限までにTACTに提出すること。
+\end{trivlist}
+\vspace*{0.5cm}
+\begin{list}{}{}
+% \item 以下の文脈自由文法$G_2$について答えよ。
+% \[
+% G_2=\langle\{S',S,A,B\},\{\texttt{a},\texttt{b},\texttt{c},\texttt{d}\},P_2,S'\rangle
+% \]
+% 生成規則の集合$P_2$は以下のように与えられるとする。規則の前の数字は、その規則の番号を示す。\# は入力の終端記号である。
+% \[
+% \left\{\begin{array}{rlrl}
+% 0: & S' \rightarrow\ S\#, & \\
+% 1: & S\rightarrow\ A\ \texttt{a}, & 4: & S\rightarrow\ \texttt{b}\ B\ \texttt{a},\\
+% 2: & S\rightarrow\ \texttt{b}\ A\ \texttt{c}, & 5: & A\rightarrow\  \texttt{d},\\
+% 3: & S\rightarrow\ B\ \texttt{c}, & 6: & B\rightarrow\ \texttt{d}
+% \end{array}
+% \right\}
+% \]
+% \begin{list}{(\alph{bean})}{\usecounter{bean}}
+% \item $\mathsf{Follow}_1(S)$, $\mathsf{Follow}_1(A)$, $\mathsf{Follow}_1(B)$を求めよ。
+% %\item LR(0) オートマトンを構成せよ。
+% %\item SLR(1) 構文解析表を作成し、$G_2$がSLR(1)構文解析不能であることを示せ。
+% \item LR(1) オートマトンを構成せよ。
+% \item LR(1) 構文解析表を作成し、$G_2$がLR(1)構文可能であるかどうか説明せよ。
+% \item 得られたLR(1)オートマトンから構成されるPDTにおいて、
+% 入力\texttt{bdc}、\texttt{bda}、\texttt{da}に対する振舞いを記述せよ。
+% （(スタック，入力，出力)の３項組の遷移で記述すること。）
+
+% \end{list}
+\item 以下のコード生成規則つきの文脈自由文法で定義されるプログラミング言語について答えよ。この文法において、非終端記号は$\{S,B,C\}$であり、終端記号は
+$\{\texttt{if,else,fi,id,(,),num,=,==,<,!},\mathsf{\Vert}\}$である。開始記号は$S$とする。
+
+\[
+\begin{array}{rcll}
+S & \rightarrow & \texttt{if (}\ B\ \texttt{)} & \{
+S.false:=\texttt{newLabel}();\\
+ & & & \texttt{generate}(\texttt{`}\texttt{if not}\ B.var\ \texttt{goto}\ S.false\texttt{'});\}\\ 
+  & & S^{(1)} & \{S.next:=\texttt{newLabel}();
+  \texttt{generate}(\texttt{`}\texttt{goto}\ S.next\texttt{'});
+  \}\\
+  & &\texttt{else} & \{\texttt{generate}(\texttt{`}\texttt{label}\ S.false\texttt{'});\}\\
+  & & S^{(2)}\ \texttt{fi} & 
+\{\texttt{generate}(\texttt{`}\texttt{label}\ S.next\texttt{'});
+\}\\
+S & \rightarrow & \texttt{id = num} &
+\{\texttt{generate}(\texttt{`}\texttt{id}.name\ \texttt{=}\ \texttt{num}.val\texttt{'});\}\\
+B & \rightarrow & B^{(1)}\mathtt{\Vert}\ C & \{B.var:=\texttt{newTemp}();\texttt{generate}(\texttt{`}B.var\ \texttt{=}\ B^{(1)}.var\ \mathsf{or}\ C.var\texttt{'});\}\\
+B & \rightarrow & C & \{B.var:=\texttt{newTemp}();
+\texttt{generate}(\texttt{`}B.var\ \texttt{=}\ C.var\texttt{'});\}\\
+C & \rightarrow & \texttt{!(}B\texttt{)} &
+\{C.var:=\texttt{newTemp}();\texttt{generate}(\texttt{`}C.var\ \texttt{=}\ \mathsf{not}\ B.var\texttt{'});\}\\
+C & \rightarrow & \texttt{id == num} &
+\{C.var:=\texttt{newTemp}();\texttt{generate}(\texttt{`}C.var\ \texttt{=}\ \texttt{id}.name\ \texttt{==}\ \texttt{num}.val\texttt{'});\}\\
+C & \rightarrow & \texttt{id < num} &
+\{C.var:=\texttt{newTemp}();\texttt{generate}(\texttt{`}C.var\ \texttt{=}\ \texttt{id}.name\ \texttt{<}\ \texttt{num}.val\texttt{'});\}\\
+\end{array}
+\]
+ここで、\texttt{id}, \texttt{num} は字句解析の結果で得られるトークンである。
+3番地コードにおいて、\texttt{id}が表す具体的な変数名は$\texttt{id}.name$,
+\texttt{num}が表す具体的な値は$\texttt{num}.val$ とする。すなわち、
+\texttt{x}を字句解析すると、トークンとして\texttt{id}が得られ、
+$\texttt{id}.name$は\texttt{x}である。\texttt{num}についても同様。
+\texttt{newTemp}, \texttt{newLabel}, \texttt{generate} については、講義参考資料に記載されているものとする。
+
+\begin{list}{(\alph{bean})}{\usecounter{bean}}
+\item 
+$\texttt{if ( x == 0 }\mathsf{\Vert}\ \texttt{!(y==1) )}\ \texttt{z=2}\ \texttt{else}\ \texttt{z=3}\ \texttt{fi}$に対する最右導出を求めよ。
+\item 
+(a)に対する構文解析木を示せ。
+\item
+上昇型構文主導型変換で生成される３番地コード列を示せ。（書き方は講義資料と同じにすること。）
+\item 
+(c)のコード列に対するフローグラフを作成せよ。
+\item
+条件文(if-then-else)において、条件の判定が短絡型であるということはどのようなことかを説明し、C言語などで短絡型とそうでない場合の違いを具体例を用いて示せ。
+%\item 
+%上記の生成規則の条件判定を短絡型にするコード生成規則を示せ。
+%(c)の３番地コードを修正して短絡型で評価するコードを示せ．
+\end{list}
+\end{list}
+\end{document}
