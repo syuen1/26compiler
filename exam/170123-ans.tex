@@ -1,0 +1,171 @@
+\documentclass{jarticle}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\newcounter{coffee}
+\newcounter{bean}
+\begin{document}
+\begin{center}
+ {\bf\large 平成28年度 コンパイラ及び演習 定期試験 解答例}
+\end{center}
+\begin{list}%
+ {[\ \arabic{coffee}\ ]} %default label
+ {\usecounter{coffee}} %formatting parameter
+ \item (配点：30 [各問10])\begin{list}%
+	{(\arabic{coffee}-\arabic{bean})} %default label
+	{\usecounter{bean}} %formatting parameter
+	\item 同じ終端記号列に対する導出が複数存在して、構文木が一つに定
+	      まらないとき、その文法は曖昧であるという。曖昧な文法は、構
+	      文木が定まらないので、意味が一つに定まらず、文法だけで意味
+	      が決まらない。このため、文法以外に優先度などを決めて構文木
+	      を限定しなければならないことが短所である。長所として、一般
+	      に曖昧性がある文法の方が終端記号の数が少なく、シンプルな構
+	      文木を構成することができる。数式など、意味が明確な場合には
+	      曖昧な文法の方があつかいやすい場合がある。
+	\item 一般に3番地コードなどの中間コードは解析木をなぞる(トラバー
+	      スする)ことで生成が可能である。例えば、スタックマシンに対
+	      する中間コードは構文木をポストオーダーでなぞることによって
+	      生成される。中間コードの生成は、構文解析と同時に行うことが
+	      できる。再帰降下構文解析のような下向き構文解析の場合には、
+	      生成規則の右辺を先頭から最左導出していく際に、非終端記号の
+	      呼び出しからリターンしたときにコードを生成する。LR構文解析
+	      のような上向き構文解析の場合には、還元が発生したときに中間
+	      コードを生成する。
+	\item 抽象構文木をDAG(有向非巡回グラフ)で表現することによって、
+	      共通な値を与える計算を同じ節点として表現する。DAGで表現す
+	      ることにより、同じ値を与える変数や式を単一の節点で表すこと
+	      によって、重複した計算や無駄な計算を避けることができる。局
+	      所最適化における基本ブロック内での値の計算については直接的
+	      に応用できる。SSA形式に変換した場合には大域的最適化をDAGの
+	      応用することが可能である。
+       \end{list}
+ \item (配点40)\begin{list}%
+	{(\arabic{coffee}-\arabic{bean})} %default label
+	{\usecounter{bean}} %formatting parameter
+	\item (配点10)
+	     \[
+	      \begin{array}{l}
+	     S\Rightarrow E\#\Rightarrow E-T\#\Rightarrow E-T\ast
+	      F\#\Rightarrow E-T\ast\mathsf{num}\#\\
+	       \Rightarrow E-M\ast\mathsf{num}\#\Rightarrow
+	      E--M\ast\mathsf{num}\#\Rightarrow
+	      E---M\ast\mathsf{num}\#\Rightarrow\\
+	      E---F\ast\mathsf{num}\#\Rightarrow
+	      E---\mathsf{num}\ast\mathsf{num}\#\Rightarrow
+	      T---\mathsf{num}\ast\mathsf{num}\#\Rightarrow\\
+	      M---\mathsf{num}\ast\mathsf{num}\#\Rightarrow
+	      F---\mathsf{num}\ast\mathsf{num}\#\Rightarrow\\
+	      \mathsf{num}---\mathsf{num}\ast\mathsf{num}\#
+	      \end{array}
+	     \]
+	     \begin{center}
+	      \includegraphics[scale=.75]{figs/ans21.eps}
+	     \end{center}
+	\item (配点10)\begin{list}{}{}
+	       \item[(1)] \[
+		\begin{array}{ll}
+		 E\rightarrow E-\bullet T,  & M\rightarrow\bullet F\\
+		 T\rightarrow\bullet T\ast F, & F\rightarrow\bullet
+		  (E)\\
+		 T\rightarrow\bullet M, &
+		  F\rightarrow\bullet\mathsf{num}\\
+		 M\rightarrow\bullet -M
+		\end{array}
+			  \]
+	       \item[(2)] $\ast$
+	       \item[(3)] \[
+			   \begin{array}{ll}
+			    M\rightarrow -\bullet M,&
+			     F\rightarrow\bullet(E),\\
+			    M\rightarrow\bullet -M, &
+			     F\rightarrow\bullet\mathsf{num},\\
+			    M\rightarrow\bullet F
+			   \end{array}
+			  \]
+	       \item[(4)] $($
+	       \item[(5)] \[
+			   \begin{array}{ll}
+			    T\rightarrow T\ast\bullet M,&
+			     F\rightarrow\bullet (E),\\
+			    M\rightarrow\bullet - M, &
+			     F\rightarrow\bullet\mathsf{num},\\
+			    M\rightarrow\bullet F
+			   \end{array}
+			  \]
+	      \end{list}
+	\item (配点10) $Follow_1(E)=\{-,),\#\}$,
+	      $Follow_1(T)=Follow_1(M)=Follow_1(F)=\{\ast,-,),\#\}$
+	\item (配点10)
+	     \[
+\begin{array}{|c|cccccc|cccc|}\hline
+ & \multicolumn{6}{c|}{action} & \multicolumn{4}{c|}{GOTO}\\
+ & \ \ast\ &\  -\ &\ (\ &\ )\ & \mathsf{num} &\ \#\ & E & T & M & F\\\hline
+0 &     & s5 & s9 &    & s14 &     & 1 & 2 & 3 & 4\\ \hline
+1 &     & s6 &    &    &     & acc &   &   &   &  \\ \hline
+2 & s12 & r3 &    & r3 &     & r3  &   &   &   & \\ \hline
+3 & r5  & r5 &    & r5 &     & r5  &   &   &   & \\ \hline
+4 & r7  & r7 &    & r7 &     & r7  &   &   &   & \\ \hline
+5 &     & s5 & s9 &    & s14 &     &   &   & 10& 4\\ \hline
+6 &     & s5 & s9 &    & s14 &     &   & 7 & 3 & 4\\ \hline
+7 & s12 & r2 &    & r2 &     & r2  &   &   &   & \\ \hline
+8 &     & s6 &    & s11&     &     &   &   &   & \\ \hline
+9 &     & s5 & s9 &    & s14 &     & 8 & 2 & 3 & 4\\ \hline
+10 & r6 & r6 &    & r6 &     &     &   &   &   & \\ \hline
+11 &    & r8 &    & r8 &     &     &   &   &   & \\ \hline
+12 &    & s5 & s9 &    & s14 &     &   &   & 13& 4\\ \hline
+13 &    & r4 &    & r4 &     & r4  & & & & \\ \hline
+14 & r9 & r9 &    & r9 &     & r9  & & & & \\ \hline
+\end{array}
+\]
+       \end{list}
+ \item (配点30)\begin{list}%
+	{(\arabic{coffee}-\arabic{bean})} %default label
+	{\usecounter{bean}} %formatting parameter
+	\item (配点5) 20
+	\item \ (配点5)\\
+\begin{Verbatim}[numbers=left,frame=single]
+    n = 10
+    m = 0
+    v=0
+    r=0
+    s=0
+L1: if not v < n goto L2
+    r = v
+    s = 0
+L5: if not r < n goto L3
+    t = s + 2
+    s = t
+    if not s >= m goto L4
+    m = s
+L4: u = r + 1
+    r = u
+    goto L5
+L3: k = v + 1
+    v = k
+    goto L1
+L2: return m
+\end{Verbatim}
+	\item (配点5) $v_1$: 1$\sim$5行目
+	      $v_2$: 6行目
+	      $v_3$: 7$\sim$8行目
+	      $v_4$: 9行目
+	      $v_5$: 17$\sim$19行目
+	      $v_6$: 10$\sim$12行目
+	      $v_7$: 13行目
+	      $v_8$: 14$\sim$16行目
+	      $v_9$: 20行目
+	\item (配点5) $DF^+(S^m_0)=DF^+(S^v_0)=DF^+(s^r_0)=DF^(S^s_0)=\{v_2,v_4,v_8\}$
+%	\item $J^+(S^m_0)=J^+(S^r_0)=J^+(S^v_0)=J^+(S^s_0)=\{v_2,v_4,v_8\}$
+%      
+	\item \ (配点5)\\
+	     \begin{center}
+	      \includegraphics[width=.8\textwidth]{figs/fig3_5.eps}
+	     \end{center}
+	\item \ (配点5)\\
+	     \begin{center}
+	      \includegraphics[width=.8\textwidth]{figs/fig3_6.eps}
+	     \end{center}
+       \end{list}
+
+       
+\end{list}
+\end{document}

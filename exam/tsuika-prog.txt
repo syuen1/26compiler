@@ -1,0 +1,20 @@
+    n = 10
+    m = 0
+    v=0
+    r=0
+    s=0
+L1: if not v < n goto L2
+    r = v
+    s = 0
+L5: if not r < n goto L3
+    t = s + 2
+    s = t
+    if not s >= m goto L4
+    m = s
+L4: u = r + 1
+    r = u
+    goto L5
+L3: k = v + 1
+    v = k
+    goto L1
+L2: return m

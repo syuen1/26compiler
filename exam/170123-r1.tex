@@ -1,0 +1,139 @@
+\documentclass[12pt]{jarticle}
+\hoffset=-25mm
+\voffset=-20mm
+\pagestyle{empty}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{latexsym}
+\usepackage{amssymb}
+\usepackage{wrapfig}
+\newcounter{coffee}
+\newcounter{bean}
+\newcounter{figcnt}
+\newcommand{\tuple}[1]{\langle{#1}\rangle}
+
+\setlength{\textheight}{25cm}
+\setlength{\textwidth}{17cm}
+
+%\deflinenumfalse % 定義番号を表示しない
+
+\begin{document}
+\begin{flushright}
+ \verb|2017/1/23|\\
+ 担当教員：結縁
+\end{flushright}
+\begin{center}
+ {\Large\bf 平成28年度 コンパイラ及び演習 定期試験問題}
+\end{center}
+
+\vspace*{2zw}
+
+答案用紙には問題番号を左上に明記して，\underline{\bf 各大問ごとに一枚ずつ使用}すること．す
+べての答案用紙に問題番号，学生番号，氏名を記入すること．
+({\bf 問題は3問．裏面に[2](3)(4)および[3]がある．}) 答案用紙の裏に解答する
+ときは，裏にも解答があることを表に明記すること．(問題に関する補足の別紙(1
+枚)があります．)
+\begin{list}%
+ {{\bf\large [\ \arabic{coffee}\ ]}} %default label
+ {\usecounter{coffee}} %formatting parameter
+ \item コンパイラに関する以下の用語について各問100文字から200文字程度で
+       簡潔に説明せよ．必要に応じて図などを用いてもよい．
+       \begin{list}%
+	{(\arabic{coffee}-\arabic{bean})} %default label
+	{\usecounter{bean}} %formatting parameter
+	\item 文法の曖昧性の短所と長所
+	\item 解析木から中間コードへの変換
+	\item DAGを用いた最適化
+       \end{list}
+ \item 文脈自由文法
+       $G_1=\tuple{\{S,E,T,M,F\},
+       \{\mathtt{-},\mathtt{*},\mathtt{(},\mathtt{)},\mathsf{num}\},
+       P_1,S}$
+       を考える．ここで，生成規則$P_1$は以下の規則からなる．
+       (入力の終了記号は$\#$とする．)
+       \[P_1=
+       \left\{
+       \begin{array}{rlcrl}
+	1:& S\rightarrow E\#,             & & 6:& M\rightarrow \mathtt{-}\ M,\\
+	2:& E\rightarrow E\ \mathtt{-}\ T,& & 7:& M\rightarrow F,\\
+	3:& E\rightarrow T,&              & 8:& F\rightarrow \mathtt{(}\
+	 E\ \mathtt{)},\\
+	4:& T\rightarrow T\ \mathtt{*}\ M,& & 9:& F\rightarrow \mathsf{num},\\
+	5:& T\rightarrow M\\
+       \end{array}
+       \right\}
+       \]
+
+       ここで，$n:$は，各生成規則の番号である．
+
+       \begin{list}%
+	{(\arabic{coffee}-\arabic{bean})} %default label
+	{\usecounter{bean}} %formatting parameter
+	\item
+	     $\mathsf{num}\mathtt{---}\mathsf{num}\mathtt{*}\mathsf{num}$
+	     に対する最右導出と得られる構文木を示せ．
+	\item $G_1$に対するLR構文解析を考える．以下の$LR(0)$オートマトン
+	      における(1)$\sim$(5)に適当なシンポルないしは，LR(0)項を埋
+	      めよ．
+	      \begin{center}
+	       \includegraphics[scale=.5]{figs/LRautomaton2017-r1-q1.eps}
+	      \end{center}
+	\item $SLR(1)$構文解析は，左辺への還元の判断を次の先よみ文字で決
+	      定する．$Follow_1(E)$, $Follow_1(T)$, $Follow_1(M)$,
+	      $Follow_1(F)$ を求めよ．
+	\item $G_1$のSLR(1)構文解析表を示せ．(書きかたについては別紙)
+%	\item
+%	     $\mathsf{num}\mathtt{---}\mathsf{num}\mathtt{*}\mathsf{num}$
+%	     に対するSLR(1)構文解析の過程を示せ．
+       \end{list}
+
+ \item 図\ref{fig:progssa}に示すC言語風のプログラム断片について答えよ．
+       変数の型はすべて整数型とする．
+       \begin{center}
+	\begin{tabular}{ccc}
+	 \includegraphics{figs/progssa.eps} &\quad &
+	 \includegraphics{figs/flowg-2017.eps}
+	 \\
+	 \refstepcounter{figcnt}図\thefigcnt:プログラム断片
+	 \label{fig:progssa} & & 
+		 \refstepcounter{figcnt}
+		 図\thefigcnt: フローグラフ
+		 \label{fig:flowgraph}
+	\end{tabular}
+       \end{center}
+       \begin{list}%
+	{(\arabic{coffee}-\arabic{bean})} %default label
+	{\usecounter{bean}} %formatting parameter
+	\item 11行目の\verb|return|文が実行されるときの$m$の値は何か．
+	\item 3番地コードに変換せよ．(3番地コードの仕様については別紙)
+	\item フローグラフを構成すると図のようになる．それぞれのノードに
+	      含まれる3番地コードを答えよ．(goto先のラベルは
+	      $L_1,L_2,\cdots$を用いること．)
+
+%	\item このフローグラフに対する支配木を示せ．
+       \item 図\ref{fig:flowgraph}の各頂点に対する支配辺境$DF$は以下のよう
+	      に計算される．$\mathtt{m}$, $\mathtt{v}$, $\mathtt{r}$,
+	      $\mathtt{s}$の各変数に対して$\phi$関数を挿入すべきノードの
+	      集合$DF^+(S^m_0)$, $DF^+(S^v_0)$, $DF^+(S^r_0)$, $DF^+(S^s_0)$
+	      を求めよ．(ここで，$S^m_0$，$S^v_0$， $S^r_0$, $S^s_0$は，
+	      それぞれ変数$\mathtt{m}$, $\mathtt{v}$, $\mathtt{r}$,
+	      $\mathtt{s}$が定義されているノードの集合を表す．
+	     $\mathtt{n}$については解答不要)
+
+	      \[
+	       \begin{array}{|c|ccccccccc|}\hline
+		v & v_1 & v_2 & v_3 & v_4 & v_5 & v_6 & v_7 & v_8 & v_9\\\hline
+	       DF(v) & \{v_4,v_8\} & \{v_2,v_4,v_8\} & \{v_2,v_4,v_8\} & \{v_2,v_4,v_8\} & \{v_2\} & 
+		\{v_4,v_8\} & \{v_8\} & \{v_4\} & \emptyset\\\hline
+		\end{array}
+	      \]
+
+	\item 図の節点に3番地コードを書きこんだグラフに
+	      $\phi$関数を挿入し，添え字を決定してSSA形式に変換したフロー
+	      グラフを示せ．
+	\item 前問で得られるフローグラフにノードを加えることで$\phi$関数
+	      を除去して逆変換したフローグラフを示せ．
+       \end{list}
+\end{list}
+以上
+\end{document}

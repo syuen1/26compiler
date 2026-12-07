@@ -1,0 +1,64 @@
+\documentclass[dvipdfmx]{jarticle}
+\usepackage{amssymb,amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes}
+\usepackage{fancyvrb}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{here}
+\newcounter{coffee}
+\newcounter{bean}
+\newcounter{soy}
+\hoffset=-25mm \voffset=-25mm
+\setlength{\textwidth}{17cm}
+\setlength{\textheight}{24cm}
+\newcommand{\tteq}{\texttt{=}}
+\newcommand{\ttast}{\texttt{*}}
+\newcommand{\tti}{\texttt{i}}
+\begin{document}
+\begin{flushright}
+    \verb|2026/12/1|
+\end{flushright}
+\begin{center}
+    {\bf\Large
+        2026年度　コンパイラ　定期追試験問題
+    }
+\end{center}
+
+\begin{trivlist}
+    \item[$\bullet$] 試験日時：2026/12/9 10:30--12:00\quad {\bf 裏面にも問題があります．}
+    \item[$\bullet$] 大問は３題ある．答案用紙に番号を記載して１問ごとに１枚ずつ答案用紙を使うこと．
+    \item[$\bullet$] 解答と下書きを明確に区別して書き，
+    裏に解答が続くときは，「裏に続く」と書くこと．
+\end{trivlist}
+\begin{list}{{\bf\large [\arabic{coffee}]}}{\usecounter{coffee}}
+    \item コンパイラに関する以下の事項について簡潔に説明せよ． 
+    \begin{list}{(\arabic{bean})}{\usecounter{bean}}
+        \item 下向き構文解析における左くくりだしと左再帰性除去
+        \item 基本ブロックにおけるDAGを用いた最適化
+    \end{list}
+    \item (もう一問追加)
+    \item 図1に示す３番地コードに対するフローグラフは図２のようになる．
+
+\begin{tabularx}{\linewidth}{m{.5\linewidth}m{.5\linewidth}}
+\includegraphics{exam261209-prog-crop.pdf}
+    &
+    \includegraphics{flowg-2017.eps}\\
+図1 ３番地コード & 図２ フローグラフ
+\end{tabularx}
+    \begin{list}{(\arabic{bean})}{\usecounter{bean}}
+        \item 各ノードに含まれる３番地コードを示せ．
+        \item 図２に対する支配木を示せ．
+        \item 図２の各ノードに対する支配辺境は以下のように計算される．
+        \[
+        \begin{array}{c|ccccccccc}
+             & v_1 & v_2 & v_3 & v_4 & v_5 & v_6 & v_7 & v_8 & v_9\\\hline
+            DF & \emptyset & \{v_2\} & \{v_2\} &\{v_2,v_4\} & \{v_2\} & \{v_4\} & \{v_8\} & \{v_4\} & \emptyset
+        \end{array}\]
+        各変数(m,v,r,s)の合流条件$J^+$を求め，各$\varphi$関数を挿入する頂点を求めよ．
+        \item 図２に$\varphi$関数を挿入し，変数に添字をつけて各ノードのコードをSSA形式に変換したフローグラフを示せ．
+        \item $\varphi$関数を除去したフローグラフを示せ．
+    \end{list}
+\end{list}
+\end{document}
