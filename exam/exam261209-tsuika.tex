@@ -18,7 +18,7 @@
 \newcommand{\tti}{\texttt{i}}
 \begin{document}
 \begin{flushright}
-    \verb|2026/12/1|
+    \verb|2026/12/9|
 \end{flushright}
 \begin{center}
     {\bf\Large
@@ -38,31 +38,71 @@
         \item 下向き構文解析における左くくりだしと左再帰性除去
         \item 基本ブロックにおけるDAGを用いた最適化
     \end{list}
-    \item (もう一問追加)
-    \item 図1に示す３番地コードに対するフローグラフは図２のようになる．
+    \item 文脈自由文法$G=\langle\{S,S',A,B,D\},\{a,b,c,d\},P,S'\rangle$について答えよ．ここで，$\#$は入力の終了を表す特別な記号とする．
+    生成規則の集合$P$は以下のように定められる．各規則の前の$n:$は規則につけられた番号を表す．
+    \[P=\left\{\begin{array}{rlrl}
+    0: & S'\rightarrow S\;\#, & 4: & A\rightarrow b,\\
+    1: & S\rightarrow A\;c, & 5: & B\rightarrow a\;B,\\
+    2: & S\rightarrow B\;D, & 6: & B\rightarrow b,\\
+    3: & A\rightarrow a\;A, & 7: & D\rightarrow d
+    \end{array}\right\}\]
+    \begin{list}{(\arabic{bean})}{\usecounter{bean}}
+    \item $aabc\#$および$aabd\#$に対する最左導出を示せ．
+    \item $G$に対する下向き構文解析表を作成せよ．
+    \item $G$はLL(1)構文解析可能かどうか，理由をつけて答えよ．
+    \item $G$に対するLR(0)オートマトンは以下のように作成される．各空欄(a)$\sim$(j)のLR(0)項をすべて示せ．
+    \begin{center}
+    \begin{tikzpicture}[state/.style={draw,minimum width=5em,minimum height=1.6em}]
+    \node[draw,label={175:{$I_0$}}] (I0) at (0,0.5) {$\begin{array}{llll}
+    [S'\rightarrow\bullet S\,\#],& [S\rightarrow\bullet B\,D],&[A\rightarrow\bullet b],& [B\rightarrow\bullet b],\\\relax
+    [S\rightarrow\bullet A\,c], & [A\rightarrow\bullet a\,A],&[B\rightarrow\bullet a\,B]
+    \end{array}$};
+    \node[state,label={180:{$I_1$}}] (I1) at (-5,-1.5) {(a)};
+    \node[state,label={90:{$I_2$}}] (I2) at (-2.5,-1.5) {(b)};
+    \node[state,label={120:{$I_3$}}] (I3) at (0,-1.5) {(c)};
+    \node[state,label={80:{$I_4$}}] (I4) at (2.5,-2.5) {(d)};
+    \node[state,label={30:{$I_5$}}] (I5) at (5,-1.5) {(e)};
+    \node[state,label={180:{$I_6$}}] (I6) at (-4.5,-3) {(f)};
+    \node[state,label={225:{$I_7$}}] (I7) at (-2,-3) {(g)};
+    \node[state,label={225:{$I_8$}}] (I8) at (0.5,-3.5) {(h)};
+    \node[state,label={180:{$I_9$}}] (I9) at (3,-4) {(i)};
+    \node[state,label={0:{$I_{10}$}}] (I10) at (5.5,-4) {(j)};
+    \path[->] (I0) edge [above left] node {$S$} (I1) (I0) edge [above left] node {$A$} (I2)
+    (I0) edge [right] node {$B$} (I3) (I0) edge [above right] node {$a$} (I4) (I0) edge [above right] node {$b$} (I5);
+    \path[->] (I4) [loop right] edge [right] node {$a$} (I4);
+    \path[->] (I4) edge [above] node {$b$} (I5);
+    \path[->] (I2) edge [above left] node {$c$} (I6);
+    \path[->] (I3) edge [left] node {$D$} (I7) (I3) edge [right] node {$d$} (I8);
+    \path[->] (I4) edge [left] node {$A$} (I9) (I4) edge [above right] node {$B$} (I10);
+    \end{tikzpicture}
+    \end{center}
+    \item SLR(1)構文解析表を示せ．
+    \item $G$がSLR(1)構文解析可能かどうか，理由をあげて示せ．
+    \end{list}
+\newpage
+    \item 図1に示す３番地コードについて答えよ．
 \begin{center}
-\begin{tabularx}{\linewidth}{m{.5\linewidth}m{.5\linewidth}}
-\multicolumn{1}{c}{
-\includegraphics{exam261209-prog-crop.pdf}}
+\begin{tabular}{c@{\qquad\quad}c}
+\includegraphics{exam261209-prog-crop.pdf}
     &
-    \multicolumn{1}{c}{
-    \includegraphics{flowg-2017.eps}}\\
-\multicolumn{1}{c}{図1: ３番地コード} & 
-\multicolumn{1}{c}{図２ フローグラフ}
-\end{tabularx}
+    \includegraphics{flowg-2017.eps}\\
+図1: ３番地コード &
+図2: フローグラフ
+\end{tabular}
 \end{center}
     \begin{list}{(\arabic{bean})}{\usecounter{bean}}
-        \item 各ノードに含まれる３番地コードを示せ．
-        \item 図２に対する支配木を示せ．
-        \item 図２の各ノードに対する支配辺境は以下のように計算される．
+        \item フローグラフは図2のような形になる．各ノードに含まれる３番地コードを示せ．
+        \item 図2に対する支配木を示せ．
+        \item 図2の各ノードに対する支配辺境は以下のように計算される．
         \[
         \begin{array}{c|ccccccccc}
              & v_1 & v_2 & v_3 & v_4 & v_5 & v_6 & v_7 & v_8 & v_9\\\hline
             DF & \emptyset & \{v_2\} & \{v_2\} &\{v_2,v_4\} & \{v_2\} & \{v_4\} & \{v_8\} & \{v_4\} & \emptyset
         \end{array}\]
-        各変数(m,v,r,s)の合流条件$J^+$を求め，各$\varphi$関数を挿入する頂点を求めよ．
-        \item 図２に$\varphi$関数を挿入し，変数に添字をつけて各ノードのコードをSSA形式に変換したフローグラフを示せ．
+        各変数(\texttt{m, v, r, s})の合流条件$J^+$（$=DF^+$）を求め，各$\varphi$関数を挿入する頂点を求めよ．
+        \item 図2に(3)で求めた$\varphi$関数を挿入し，変数に添字をつけて各ノードのコードをSSA形式に変換したフローグラフを示せ．
         \item $\varphi$関数を除去したフローグラフを示せ．
     \end{list}
 \end{list}
+以上
 \end{document}

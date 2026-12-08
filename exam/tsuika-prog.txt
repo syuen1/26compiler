@@ -1,8 +1,8 @@
     n = 10
     m = 0
-    v=0
-    r=0
-    s=0
+    v = 0
+    r = 0
+    s = 0
 L1: if not v < n goto L2
     r = v
     s = 0
